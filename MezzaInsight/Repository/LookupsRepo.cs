@@ -1,0 +1,128 @@
+﻿using DAL;
+using Model;
+using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using Types;
+
+namespace Repository
+{
+    public class LookupsRepo
+    {
+        private readonly DataAccess db;
+
+        public LookupsRepo()
+        {
+            db = new DataAccess();
+        }
+
+        public List<Enabled> GetEnabled()
+        {
+            List<Enabled> info = new List<Enabled>();
+
+            //DataTable dt = db.GetData("spGetSuppliers");
+
+            info.Add(PopulateEnabledObj(0));
+            info.Add(PopulateEnabledObj(1));
+
+            //info.RemoveAt(0);
+
+            return info;
+        }
+        #region Suppliers
+        public int GetSupplierEnabled(int supplierID)
+        {
+            List<ParmStruct> parms = new List<ParmStruct>
+            {
+                new ParmStruct("@SupplierID", SqlDbType.Int, 0, supplierID, ParameterDirection.Input)
+            };
+
+            return Convert.ToInt32(db.GetValue("spGetSupplierEnabled", parms));
+        }
+
+
+        private Enabled PopulateEnabledObj(int asdf)
+        {
+            return new Enabled
+            {
+                Enable = Convert.ToInt32(asdf),
+            };
+        }
+
+        public List<Supplier> GetSuppliers()
+        {
+            List<Supplier> info = new List<Supplier>();
+
+            DataTable dt = db.GetData("spGetSuppliers");
+
+            foreach (DataRow row in dt.Rows)
+            {
+                info.Add(PopulateSupplierObj(row));
+            }
+
+            //info.RemoveAt(0);
+
+            return info;
+        }
+
+        private Supplier PopulateSupplierObj(DataRow row)
+        {
+            return new Supplier
+            {
+                SupplierID = Convert.ToInt32(row["SupplierID"]),
+                SupplierName = row["SupplierName"].ToString(),
+                SupplierAddress = row["SupplierName"].ToString(),
+                SupplierPhone = row["SupplierName"].ToString(),
+                SupplierEmail = row["SupplierName"].ToString(),
+                Enabled = Convert.ToBoolean(row["Enabled"])
+            };
+        }
+        #endregion
+
+        #region Client
+        public int GetClientEnabled(int ClientID)
+        {
+            List<ParmStruct> parms = new List<ParmStruct>
+            {
+                new ParmStruct("@ClientID", SqlDbType.Int, 0, ClientID, ParameterDirection.Input)
+            };
+
+            return Convert.ToInt32(db.GetValue("spGetClientEnabled", parms));
+        }
+
+
+        public List<Client> GetClients()
+        {
+            List<Client> info = new List<Client>();
+
+            DataTable dt = db.GetData("spGetClients");
+
+            foreach (DataRow row in dt.Rows)
+            {
+                info.Add(PopulateClientObj(row));
+            }
+
+            //info.RemoveAt(0);
+
+            return info;
+        }
+
+        private Client PopulateClientObj(DataRow row)
+        {
+            return new Client
+            {
+                ClientID = Convert.ToInt32(row["ClientID"]),
+                ClientName = row["ClientName"].ToString(),
+                ClientAddress = row["ClientName"].ToString(),
+                ClientPhone = row["ClientName"].ToString(),
+                ClientEmail = row["ClientName"].ToString(),
+                Enabled = Convert.ToBoolean(row["Enabled"])
+            };
+        }
+        #endregion
+
+    }
+}

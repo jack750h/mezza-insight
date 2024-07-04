@@ -1,0 +1,44 @@
+﻿
+@{
+    ViewBag.Title = "Index";
+}
+
+<div class="card border-dark">
+    <div class="card-body">
+        @Html.ActionLink("Back", "Index", "Home", null, new { @class = "btn btn-danger mb-3", @style = "display:block;" })
+        <br />
+        <div class="container">
+            <div class="row">
+                <div class="col-12 col-lg-6">
+                    <div class="zoom mt-3 mb-3 card border-dark text-center">
+                        <div class="card-body">
+                            <i class="fa-duotone fa-users-medical fa-4x" style="--fa-primary-color: #d1000d; --fa-secondary-color: #002876; --fa-secondary-opacity: 1; --fa-primary-opacity: .5;"></i>
+                            @Html.ActionLink("Go", "ListSuppliers", null, new { @class = "stretched-link", @style = "background: transparent;border: none !important;font-size:0;" })
+                            <h5 class="card-title">Suppliers</h5>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-lg-6">
+                    <div class="zoom mt-3 mb-3 card border-dark text-center">
+                        <div class="card-body">
+                            <i class="fa-duotone fa-location-question fa-4x" style="--fa-primary-color: #d1000d; --fa-secondary-color: #002876; --fa-secondary-opacity: 1; --fa-primary-opacity: .5;"></i>
+                            @Html.ActionLink("Go", "ListClients", null, new { @class = "stretched-link", @style = "background: transparent;border: none !important;font-size:0;" })
+                            <h5 class="card-title">Clients</h5>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-12 col-lg-6">
+                    <div class="zoom mt-3 mb-3 card border-dark text-center">
+                        <div class="card-body">
+                            <i class="fa-duotone fa-gear-code fa-4x" style="--fa-primary-color: #d1000d; --fa-secondary-color: #002876; --fa-secondary-opacity: 1; --fa-primary-opacity: .5;"></i>
+                            @Html.ActionLink("Go", "ListProduct", null, new { @class = "stretched-link", @style = "background: transparent;border: none !important;font-size:0;" })
+                        <h5 class="card-title">Products</h5>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

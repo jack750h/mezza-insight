@@ -1,0 +1,165 @@
+﻿using DAL;
+using Model;
+using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using Types;
+
+namespace Repository
+{
+    public class SetupRepo
+    {
+        private readonly DataAccess db;
+
+        public SetupRepo()
+        {
+            db = new DataAccess();
+        }
+
+        #region Suppliers
+        public List<Supplier> GetSuppliers()
+        {
+            List<Supplier> info = new List<Supplier>();
+
+            DataTable dt = db.GetData("spGetSuppliers");
+
+            foreach (DataRow row in dt.Rows)
+            {
+                info.Add(PopulateSupplierObj(row));
+            }
+
+            return info;
+        }
+
+        public Supplier GetSupplier(int supplierID)
+        {
+            List<ParmStruct> parms = new List<ParmStruct>
+            {
+                new ParmStruct("@SupplierID", SqlDbType.Int, 0, supplierID, ParameterDirection.Input)
+            };
+
+            DataTable dt = db.GetData("spGetSupplier", parms);
+
+            return PopulateSupplierObj(dt.Rows[0]);
+        }
+
+        public bool CreateSupplier(Supplier info)
+        {
+            List<ParmStruct> parms = new List<ParmStruct>
+            {
+                new ParmStruct("SupplierName", SqlDbType.VarChar, 50, info.SupplierName, ParameterDirection.Input),
+                new ParmStruct("SupplierAddress", SqlDbType.VarChar, 100, info.SupplierAddress, ParameterDirection.Input),
+                new ParmStruct("SupplierPhone", SqlDbType.VarChar, 50, info.SupplierPhone, ParameterDirection.Input),
+                new ParmStruct("SupplierEmail", SqlDbType.VarChar, 50, info.SupplierEmail, ParameterDirection.Input),
+                new ParmStruct("@Enabled", SqlDbType.Int, 0, Convert.ToInt32(info.Enabled), ParameterDirection.Input)
+            };
+
+            return db.SendData("spCreateSupplier", parms) > 0;
+        }
+
+        public bool EditSupplier(Supplier info)
+        {
+            List<ParmStruct> parms = new List<ParmStruct>
+            {
+                new ParmStruct("@SupplierID", SqlDbType.Int, 0, info.SupplierID, ParameterDirection.Input),
+                new ParmStruct("@SupplierName", SqlDbType.VarChar, 50, info.SupplierName, ParameterDirection.Input),
+                new ParmStruct("@SupplierAddress", SqlDbType.VarChar, 100, info.SupplierAddress, ParameterDirection.Input),
+                new ParmStruct("@SupplierPhone", SqlDbType.VarChar, 50, info.SupplierPhone, ParameterDirection.Input),
+                new ParmStruct("@SupplierEmail", SqlDbType.VarChar, 50, info.SupplierEmail, ParameterDirection.Input),
+                new ParmStruct("@Enabled", SqlDbType.Int, 0, Convert.ToInt32(info.Enabled), ParameterDirection.Input)
+            };
+
+            return db.SendData("spEditSupplier", parms) > 0;
+        }
+
+        private static Supplier PopulateSupplierObj(DataRow row)
+        {
+            return new Supplier
+            {
+                SupplierID = Convert.ToInt32(row["SupplierID"]),
+                SupplierName = row["SupplierName"].ToString(),
+                SupplierAddress = row["SupplierAddress"].ToString(),
+                SupplierPhone = row["SupplierPhone"].ToString(),
+                SupplierEmail = row["SupplierEmail"].ToString(),
+                Enabled = Convert.ToBoolean(row["Enabled"])
+            };
+        }
+        #endregion
+
+        #region Clients
+        public List<Client> GetClients()
+        {
+            List<Client> info = new List<Client>();
+
+            DataTable dt = db.GetData("spGetClients");
+
+            foreach (DataRow row in dt.Rows)
+            {
+                info.Add(PopulateClientObj(row));
+            }
+
+            return info;
+        }
+
+        public Client GetClient(int ClientID)
+        {
+            List<ParmStruct> parms = new List<ParmStruct>
+            {
+                new ParmStruct("@ClientID", SqlDbType.Int, 0, ClientID, ParameterDirection.Input)
+            };
+
+            DataTable dt = db.GetData("spGetClient", parms);
+
+            return PopulateClientObj(dt.Rows[0]);
+        }
+
+        public bool CreateClient(Client info)
+        {
+            List<ParmStruct> parms = new List<ParmStruct>
+            {
+                new ParmStruct("ClientName", SqlDbType.VarChar, 50, info.ClientName, ParameterDirection.Input),
+                new ParmStruct("ClientAddress", SqlDbType.VarChar, 100, info.ClientAddress, ParameterDirection.Input),
+                new ParmStruct("ClientPhone", SqlDbType.VarChar, 50, info.ClientPhone, ParameterDirection.Input),
+                new ParmStruct("ClientEmail", SqlDbType.VarChar, 50, info.ClientEmail, ParameterDirection.Input),
+                new ParmStruct("@Enabled", SqlDbType.Int, 0, Convert.ToInt32(info.Enabled), ParameterDirection.Input)
+            };
+
+            return db.SendData("spCreateClient", parms) > 0;
+        }
+
+        public bool EditClient(Client info)
+        {
+            List<ParmStruct> parms = new List<ParmStruct>
+            {
+                new ParmStruct("@ClientID", SqlDbType.Int, 0, info.ClientID, ParameterDirection.Input),
+                new ParmStruct("@ClientName", SqlDbType.VarChar, 50, info.ClientName, ParameterDirection.Input),
+                new ParmStruct("@ClientAddress", SqlDbType.VarChar, 100, info.ClientAddress, ParameterDirection.Input),
+                new ParmStruct("@ClientPhone", SqlDbType.VarChar, 50, info.ClientPhone, ParameterDirection.Input),
+                new ParmStruct("@ClientEmail", SqlDbType.VarChar, 50, info.ClientEmail, ParameterDirection.Input),
+                new ParmStruct("@Enabled", SqlDbType.Int, 0, Convert.ToInt32(info.Enabled), ParameterDirection.Input)
+            };
+
+            return db.SendData("spEditClient", parms) > 0;
+        }
+
+        private static Client PopulateClientObj(DataRow row)
+        {
+            return new Client
+            {
+                ClientID = Convert.ToInt32(row["ClientID"]),
+                ClientName = row["ClientName"].ToString(),
+                ClientAddress = row["ClientAddress"].ToString(),
+                ClientPhone = row["ClientPhone"].ToString(),
+                ClientEmail = row["ClientEmail"].ToString(),
+                Enabled = Convert.ToBoolean(row["Enabled"])
+            };
+        }
+        #endregion
+
+
+
+    }
+}

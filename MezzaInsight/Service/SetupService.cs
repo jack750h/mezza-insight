@@ -1,0 +1,67 @@
+﻿using Model;
+using Repository;
+using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using Types;
+
+namespace Service
+{
+    public class SetupService
+    {
+        private readonly SetupRepo repo;
+
+        public SetupService()
+        {
+            repo = new SetupRepo();
+        }
+
+        #region Suppliers
+        public List<Supplier> GetSuppliers()
+        {
+            return repo.GetSuppliers();
+        }
+
+        public Supplier GetSupplier(int supplierID)
+        {
+            return repo.GetSupplier(supplierID);
+        }
+
+        public bool CreateSupplier(Supplier info)
+        {
+            return repo.CreateSupplier(info);
+        }
+
+        public bool EditSupplier(Supplier info)
+        {
+            return repo.EditSupplier(info);
+        }
+        #endregion
+
+        #region Clients
+        public List<Client> GetClients()
+        {
+            return repo.GetClients();
+        }
+
+        public Client GetClient(int ClientID)
+        {
+            return repo.GetClient(ClientID);
+        }
+
+        public bool CreateClient(Client info)
+        {
+            return repo.CreateClient(info);
+        }
+
+        public bool EditClient(Client info)
+        {
+            return repo.EditClient(info);
+        }
+        #endregion
+
+    }
+}

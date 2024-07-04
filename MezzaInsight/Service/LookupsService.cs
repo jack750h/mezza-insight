@@ -1,0 +1,40 @@
+﻿using Model;
+using Repository;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Service
+{
+    public class LookupsService
+    {
+        private readonly LookupsRepo repo;
+
+        public LookupsService()
+        {
+            repo = new LookupsRepo();
+        }
+
+        public List<Enabled> GetEnabled()
+        {
+            return repo.GetEnabled();
+        }
+
+        public List<Supplier> GetSuppliers()
+        {
+            return repo.GetSuppliers();
+        }
+
+        public int GetSupplierEnabled(int supplierID)
+        {
+            return repo.GetSupplierEnabled(supplierID);
+        }
+
+        public List<Client> GetClients()
+        {
+            return repo.GetClients();
+        }
+    }
+}

@@ -1,0 +1,361 @@
+﻿using Microsoft.ReportingServices.ReportProcessing.OnDemandReportObjectModel;
+using Model;
+using Service;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+using System.Web.Mvc;
+using System.Web.Services.Description;
+
+namespace WebFrontEnd.Controllers
+{
+    public class SetupController : Controller
+    {
+        private readonly SetupService service = new SetupService();
+        private readonly LookupsService lookups = new LookupsService();
+
+        // GET: Setup
+        public ActionResult Index()
+        {
+            if (Session["Username"] == null)
+                return RedirectToAction("NoPermission", "Login");
+
+            return View();
+        }
+
+        #region Suppliers
+
+        public ActionResult ListSuppliers()
+        {
+            if (Session["Username"] == null)
+                return RedirectToAction("NoPermission", "Login");
+
+
+            return View(service.GetSuppliers());
+        }
+
+        public ActionResult CreateSupplier()
+        {
+            if (Session["Username"] == null )
+            {
+                return RedirectToAction("NoPermission", "Login");
+            }
+            else
+            {
+                ViewBag.Enabled = lookups.GetEnabled();
+
+                return View(new Supplier());
+            }
+        }
+
+        [HttpPost]
+        public ActionResult CreateSupplier(Supplier info, int enabled)
+        {
+            if (Session["Username"] == null )
+            {
+                return RedirectToAction("NoPermission", "Login");
+            }
+            else
+            {
+                ViewBag.Supplier = lookups.GetSuppliers();
+
+                if (string.IsNullOrEmpty(info.SupplierName) || string.IsNullOrWhiteSpace(info.SupplierName) || info.SupplierName.Length > 50)
+                {
+                    ViewBag.Msg = "Supplier Name is required.";
+                    return View(info);
+                }
+                if (string.IsNullOrEmpty(info.SupplierAddress))
+                {
+                    info.SupplierAddress = "";
+                }
+                if (string.IsNullOrEmpty(info.SupplierPhone))
+                {
+                    info.SupplierPhone = "";
+                }
+                if (string.IsNullOrEmpty(info.SupplierEmail))
+                {
+                    info.SupplierEmail = "";
+                }
+                info.Enabled = Convert.ToBoolean(enabled);
+                if (!service.CreateSupplier(info))
+                {
+                    ViewBag.Msg = "There was a problem saving that Supplier, please try again or contact your system administrators.";
+                    return View(info);
+                }
+
+                return RedirectToAction("ListSuppliers");
+            }
+        }
+
+        public ActionResult EditSupplier(int supplierID)
+        {
+            if (Session["Username"] == null )
+            {
+                return RedirectToAction("NoPermission", "Login");
+            }
+            else
+            {
+                ViewBag.Supplier = lookups.GetSuppliers();
+                ViewBag.Enabled = lookups.GetEnabled();
+                ViewBag.SupplierEnabled = lookups.GetSupplierEnabled(supplierID);
+                return View(service.GetSupplier(supplierID));
+            }
+        }
+
+        [HttpPost]
+        public ActionResult EditSupplier(Supplier info)
+        {
+            if (Session["Username"] == null)
+            {
+                return RedirectToAction("NoPermission", "Login");
+            }
+            else
+            {
+                ViewBag.Suppliers = lookups.GetSuppliers();
+                ViewBag.Enabled = lookups.GetEnabled();
+
+                if (string.IsNullOrEmpty(info.SupplierName) || string.IsNullOrWhiteSpace(info.SupplierName) || info.SupplierName.Length > 50)
+                {
+                    ViewBag.Msg = "Supplier Name is required.";
+                    return View(info);
+                }
+                if (string.IsNullOrEmpty(info.SupplierAddress))
+                {
+                    info.SupplierAddress = "";
+                }
+                if (string.IsNullOrEmpty(info.SupplierPhone))
+                {
+                    info.SupplierPhone = "";
+                }
+                if (string.IsNullOrEmpty(info.SupplierEmail))
+                {
+                    info.SupplierEmail = "";
+                }
+                if (!service.EditSupplier(info))
+                {
+                    ViewBag.Msg = "There was a problem editing that Supplier, please try again or contact your system administrators.";
+                    return View(info);
+                }
+
+                return RedirectToAction("ListSuppliers");
+            }
+        }
+
+        public ActionResult GetSupplierDetails(int supplierID)
+        {
+            if (Session["Username"] == null)
+            {
+                return RedirectToAction("NoPermission", "Login");
+            }
+            else
+            {
+                Supplier info = service.GetSupplier(supplierID);
+
+                return View();
+            }
+        }
+
+        [HttpPost]
+        public ActionResult GetSupplierDetails(Supplier info)
+        {
+            if (Session["UUsername"] == null )
+            {
+                return RedirectToAction("NoPermission", "Login");
+            }
+            else
+            {
+                if (string.IsNullOrEmpty(info.SupplierName) || string.IsNullOrWhiteSpace(info.SupplierName) || info.SupplierName.Length > 50)
+                {
+                    ViewBag.Msg = "Supplier Name is required!";
+                    return View(info);
+                }
+                if (info.Enabled != true)
+                {
+                    ViewBag.Msg = "Enabled is required!";
+                    return View(info);
+                }
+                if (!service.EditSupplier(info))
+                {
+                    ViewBag.Msg = "There was a problem!";
+                    return View(info);
+                }
+
+                return RedirectToAction("Index", "Setup");
+            }
+        }
+        #endregion
+
+        #region Clients
+
+        public ActionResult ListClients()
+        {
+            if (Session["Username"] == null)
+                return RedirectToAction("NoPermission", "Login");
+
+
+            return View(service.GetClients());
+        }
+
+        public ActionResult CreateClient()
+        {
+            if (Session["Username"] == null)
+            {
+                return RedirectToAction("NoPermission", "Login");
+            }
+            else
+            {
+                ViewBag.Enabled = lookups.GetEnabled();
+
+                return View(new Client());
+            }
+        }
+
+        [HttpPost]
+        public ActionResult CreateClient(Client info, int enabled)
+        {
+            if (Session["Username"] == null)
+            {
+                return RedirectToAction("NoPermission", "Login");
+            }
+            else
+            {
+                ViewBag.Client = lookups.GetClients();
+
+                if (string.IsNullOrEmpty(info.ClientName) || string.IsNullOrWhiteSpace(info.ClientName) || info.ClientName.Length > 50)
+                {
+                    ViewBag.Msg = "Client Name is required.";
+                    return View(info);
+                }
+                if (string.IsNullOrEmpty(info.ClientAddress))
+                {
+                    info.ClientAddress = "";
+                }
+                if (string.IsNullOrEmpty(info.ClientPhone))
+                {
+                    info.ClientPhone = "";
+                }
+                if (string.IsNullOrEmpty(info.ClientEmail))
+                {
+                    info.ClientEmail = "";
+                }
+
+                info.Enabled = Convert.ToBoolean(enabled);
+
+                if (!service.CreateClient(info))
+                {
+                    ViewBag.Msg = "There was a problem saving that Client, please try again or contact your system administrators.";
+                    return View(info);
+                }
+
+                return RedirectToAction("ListClients");
+            }
+        }
+
+        public ActionResult EditClient(int ClientID)
+        {
+            if (Session["Username"] == null)
+            {
+                return RedirectToAction("NoPermission", "Login");
+            }
+            else
+            {
+                ViewBag.Client = lookups.GetClients();
+                ViewBag.Enabled = lookups.GetEnabled();
+                return View(service.GetClient(ClientID));
+            }
+        }
+
+        [HttpPost]
+        public ActionResult EditClient(Client info)
+        {
+            if (Session["Username"] == null)
+            {
+                return RedirectToAction("NoPermission", "Login");
+            }
+            else
+            {
+                ViewBag.Clients = lookups.GetClients();
+                ViewBag.Enabled = lookups.GetEnabled();
+
+                if (string.IsNullOrEmpty(info.ClientName) || string.IsNullOrWhiteSpace(info.ClientName) || info.ClientName.Length > 50)
+                {
+                    ViewBag.Msg = "Client Name is required.";
+                    return View(info);
+                }
+                if (string.IsNullOrEmpty(info.ClientAddress))
+                {
+                    info.ClientAddress = "";
+                }
+                if (string.IsNullOrEmpty(info.ClientPhone))
+                {
+                    info.ClientPhone = "";
+                }
+                if (string.IsNullOrEmpty(info.ClientEmail))
+                {
+                    info.ClientEmail = "";
+                }
+                if (!service.EditClient(info))
+                {
+                    ViewBag.Msg = "There was a problem editing that Client, please try again or contact your system administrators.";
+                    return View(info);
+                }
+
+                return RedirectToAction("ListClients");
+            }
+        }
+
+        public ActionResult GetClientDetails(int ClientID)
+        {
+            if (Session["Username"] == null)
+            {
+                return RedirectToAction("NoPermission", "Login");
+            }
+            else
+            {
+                Client info = service.GetClient(ClientID);
+
+                return View();
+            }
+        }
+
+        [HttpPost]
+        public ActionResult GetClientDetails(Client info)
+        {
+            if (Session["UUsername"] == null)
+            {
+                return RedirectToAction("NoPermission", "Login");
+            }
+            else
+            {
+                if (string.IsNullOrEmpty(info.ClientName) || string.IsNullOrWhiteSpace(info.ClientName) || info.ClientName.Length > 50)
+                {
+                    ViewBag.Msg = "Client Name is required!";
+                    return View(info);
+                }
+                if (info.Enabled != true)
+                {
+                    ViewBag.Msg = "Enabled is required!";
+                    return View(info);
+                }
+                if (!service.EditClient(info))
+                {
+                    ViewBag.Msg = "There was a problem!";
+                    return View(info);
+                }
+
+                return RedirectToAction("Index", "Setup");
+            }
+        }
+        #endregion
+
+        public ActionResult ListProducts()
+        {
+            if (Session["Username"] == null)
+                return RedirectToAction("NoPermission", "Login");
+
+
+            return View();
+        }
+    }
+}
