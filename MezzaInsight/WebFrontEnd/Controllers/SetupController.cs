@@ -349,13 +349,79 @@ namespace WebFrontEnd.Controllers
         }
         #endregion
 
-        public ActionResult ListProducts()
+        #region Product
+        public ActionResult ProductSetup()
         {
             if (Session["Username"] == null)
                 return RedirectToAction("NoPermission", "Login");
 
-
             return View();
         }
+
+        public ActionResult ListProduct()
+        {
+            if (Session["Username"] == null)
+                return RedirectToAction("NoPermission", "Login");
+
+            return View(service.GetProducts());
+        }
+
+        public ActionResult CreateProduct()
+        {
+            if (Session["Username"] == null)
+            {
+                return RedirectToAction("NoPermission", "Login");
+            }
+            else
+            {
+                ViewBag.Enabled = lookups.GetEnabled();
+                ViewBag.MeasurementType = lookups.GetMeasurementTypes();
+                ViewBag.ProdCategory = lookups.GetProductCategorys();
+                return View(new Product());
+            }
+        }
+
+        [HttpPost]
+        public ActionResult CreateProduct(Product info, int enabled)
+        {
+            if (Session["Username"] == null)
+            {
+                return RedirectToAction("NoPermission", "Login");
+            }
+            else
+            {
+                ViewBag.Product = lookups.GetProducts();
+
+                if (string.IsNullOrEmpty(info.ProductName) || string.IsNullOrWhiteSpace(info.ProductName) || info.ProductName.Length > 50)
+                {
+                    ViewBag.Msg = "Product Name is required.";
+                    return View(info);
+                }
+                if (string.IsNullOrEmpty(info.ProductAddress))
+                {
+                    info.ProductAddress = "";
+                }
+                if (string.IsNullOrEmpty(info.ProductPhone))
+                {
+                    info.ProductPhone = "";
+                }
+                if (string.IsNullOrEmpty(info.ProductEmail))
+                {
+                    info.ProductEmail = "";
+                }
+
+                info.Enabled = Convert.ToBoolean(enabled);
+
+                if (!service.CreateProduct(info))
+                {
+                    ViewBag.Msg = "There was a problem saving that Product, please try again or contact your system administrators.";
+                    return View(info);
+                }
+
+                return RedirectToAction("ListProducts");
+            }
+        }
+
+        #endregion
     }
 }

@@ -63,5 +63,27 @@ namespace Service
         }
         #endregion
 
+        #region Products
+        public List<Product> GetProducts()
+        {
+            return repo.GetProducts();
+        }
+
+        public Product GetProduct(int ProductID)
+        {
+            return repo.GetProduct(ProductID);
+        }
+
+        public bool CreateProduct(Product info)
+        {
+            return repo.CreateProduct(info);
+        }
+
+        public bool EditProduct(Product info)
+        {
+            return repo.EditProduct(info);
+        }
+        #endregion
+
     }
 }

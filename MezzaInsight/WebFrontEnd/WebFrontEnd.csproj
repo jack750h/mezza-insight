@@ -243,6 +243,9 @@
     <Content Include="Views\Setup\CreateClient.cshtml" />
     <Content Include="Views\Setup\EditClient.cshtml" />
     <Content Include="Views\Setup\GetClientDetails.cshtml" />
+    <Content Include="Views\Setup\ProductSetup.cshtml" />
+    <Content Include="Views\Setup\ListProduct.cshtml" />
+    <Content Include="Views\Setup\CreateProduct.cshtml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>

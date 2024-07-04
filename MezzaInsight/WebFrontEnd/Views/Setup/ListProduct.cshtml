@@ -1,0 +1,79 @@
+﻿@model IEnumerable<Model.Product>
+
+@{
+    ViewBag.Title = "ListProducts";
+}
+<div class="card border-dark">
+    <div class="card-body">
+        @Html.ActionLink("Back", "Index", "Setup", null, new { @class = "btn btn-danger mb-3", @style = "display:block;" })
+        <h2>List of Client</h2>
+        <br />
+        <p>
+            @Html.ActionLink("Create New Product", "CreateProduct", null, new { @class = "btn btn-primary" })
+        </p>
+        <div style="overflow-y:scroll; height:60vh;">
+            <table class="table table-dark table-striped">
+                <tr>
+                    <th>
+                        @Html.DisplayNameFor(model => model.ProductID)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.CategoryName)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.ProductCode)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.ProductName)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.TypeName)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.BBD)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Tare)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Enabled)
+                    </th>
+                    <th></th>
+                </tr>
+
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.ProductID)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.CategoryName)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.ProductCode)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.ProductName)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.TypeName)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.BBD)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Tare)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Enabled)
+                        </td>
+                        <td>
+                            @Html.ActionLink("Edit", "EditProduct", new { ClientID = item.ProductID }, new { @class = "btn btn-warning" })
+                        </td>
+                    </tr>
+                }
+            </table>
+        </div>
+    </div>
+</div>

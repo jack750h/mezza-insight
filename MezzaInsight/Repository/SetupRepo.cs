@@ -159,7 +159,84 @@ namespace Repository
         }
         #endregion
 
+        #region Products
+        public List<Product> GetProducts()
+        {
+            List<Product> info = new List<Product>();
 
+            DataTable dt = db.GetData("spGetProducts");
+
+            foreach (DataRow row in dt.Rows)
+            {
+                info.Add(PopulateProductObj(row));
+            }
+
+            return info;
+        }
+
+        public Product GetProduct(int ProductID)
+        {
+            List<ParmStruct> parms = new List<ParmStruct>
+            {
+                new ParmStruct("@ProductID", SqlDbType.Int, 0, ProductID, ParameterDirection.Input)
+            };
+
+            DataTable dt = db.GetData("spGetProduct", parms);
+
+            return PopulateProductObj(dt.Rows[0]);
+        }
+
+        public bool CreateProduct(Product info)
+        {
+            List<ParmStruct> parms = new List<ParmStruct>
+            {
+                new ParmStruct("ProductName", SqlDbType.VarChar, 50, info.ProductName, ParameterDirection.Input),
+                new ParmStruct("ProductCategory", SqlDbType.Int, 0, info.ProductCategory, ParameterDirection.Input),
+                new ParmStruct("ProductCode", SqlDbType.VarChar, 50, info.ProductCode, ParameterDirection.Input),
+                new ParmStruct("ProductName", SqlDbType.VarChar, 50, info.ProductCode, ParameterDirection.Input),
+                new ParmStruct("MeasurementType", SqlDbType.Int, 0, info.MeasurementType, ParameterDirection.Input),
+                new ParmStruct("@Enabled", SqlDbType.Int, 0, Convert.ToInt32(info.Enabled), ParameterDirection.Input),
+                new ParmStruct("@BBD", SqlDbType.Int, 0, Convert.ToInt32(info.BBD), ParameterDirection.Input),
+                new ParmStruct("@Tare", SqlDbType.Decimal, 0, Convert.ToDecimal(info.Tare), ParameterDirection.Input)
+            };
+
+            return db.SendData("spCreateProduct", parms) > 0;
+        }
+
+        public bool EditProduct(Product info)
+        {
+            List<ParmStruct> parms = new List<ParmStruct>
+            {
+                new ParmStruct("ProductName", SqlDbType.VarChar, 50, info.ProductName, ParameterDirection.Input),
+                new ParmStruct("ProductCategory", SqlDbType.Int, 0, info.ProductCategory, ParameterDirection.Input),
+                new ParmStruct("ProductCode", SqlDbType.VarChar, 50, info.ProductCode, ParameterDirection.Input),
+                new ParmStruct("ProductName", SqlDbType.VarChar, 50, info.ProductCode, ParameterDirection.Input),
+                new ParmStruct("MeasurementType", SqlDbType.Int, 0, info.MeasurementType, ParameterDirection.Input),
+                new ParmStruct("@Enabled", SqlDbType.Int, 0, Convert.ToInt32(info.Enabled), ParameterDirection.Input),
+                new ParmStruct("@BBD", SqlDbType.Int, 0, Convert.ToInt32(info.BBD), ParameterDirection.Input),
+                new ParmStruct("@Tare", SqlDbType.Decimal, 0, Convert.ToDecimal(info.Tare), ParameterDirection.Input)
+            };
+
+            return db.SendData("spEditProduct", parms) > 0;
+        }
+
+        private static Product PopulateProductObj(DataRow row)
+        {
+            return new Product
+            {
+                ProductID = Convert.ToInt32(row["ProductID"]),
+                ProductCategory = Convert.ToInt32(row["ProductCategory"]),
+                CategoryName = row["CategoryName"].ToString(),
+                ProductCode = row["ProductCode"].ToString(),
+                ProductName = row["ProductName"].ToString(),
+                MeasurementType = Convert.ToInt32(row["MeasurementType"]),
+                TypeName = row["TypeName"].ToString(),
+                Enabled = Convert.ToBoolean(row["Enabled"]),
+                BBD = Convert.ToInt32(row["BBD"]),
+                Tare = Convert.ToDecimal(row["Tare"])
+            };
+        }
+        #endregion
 
     }
 }
