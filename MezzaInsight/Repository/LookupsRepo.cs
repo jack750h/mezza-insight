@@ -159,5 +159,61 @@ namespace Repository
         }
 
         #endregion
+
+        #region MeasurementType
+        public List<MeasurementType> GetMeasurementTypes()
+        {
+            List<MeasurementType> info = new List<MeasurementType>();
+
+            DataTable dt = db.GetData("spGetMeasurementTypes");
+
+            foreach (DataRow row in dt.Rows)
+            {
+                info.Add(PopulateMeasurementTypeObj(row));
+            }
+
+            //info.RemoveAt(0);
+
+            return info;
+        }
+
+        private MeasurementType PopulateMeasurementTypeObj(DataRow row)
+        {
+            return new MeasurementType
+            {
+                MeasurementTypeID = Convert.ToInt32(row["MeasurementTypeID"]),
+                TypeName = row["MeasurementTypeID"].ToString() + " - " + row["MeasurementType"].ToString()
+            };
+        }
+
+        #endregion
+
+        #region ProductCategorys
+        public List<ProductCategory> GetProductCategorys()
+        {
+            List<ProductCategory> info = new List<ProductCategory>();
+
+            DataTable dt = db.GetData("spGetProductCategorys");
+
+            foreach (DataRow row in dt.Rows)
+            {
+                info.Add(PopulateProductCategoryObj(row));
+            }
+
+            //info.RemoveAt(0);
+
+            return info;
+        }
+
+        private ProductCategory PopulateProductCategoryObj(DataRow row)
+        {
+            return new ProductCategory
+            {
+                ProductCategoryID = Convert.ToInt32(row["ProductCategoryID"]),
+                CategoryName = row["ProductCategoryID"].ToString() + " - " + row["ProductCategory"].ToString()
+            };
+        }
+
+        #endregion
     }
 }

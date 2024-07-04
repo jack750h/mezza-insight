@@ -397,17 +397,25 @@ namespace WebFrontEnd.Controllers
                     ViewBag.Msg = "Product Name is required.";
                     return View(info);
                 }
-                if (string.IsNullOrEmpty(info.ProductAddress))
+                if (string.IsNullOrEmpty(info.ProductCategory.ToString()))
                 {
-                    info.ProductAddress = "";
+                    info.ProductCategory = 0;
                 }
-                if (string.IsNullOrEmpty(info.ProductPhone))
+                if (string.IsNullOrEmpty(info.ProductCode))
                 {
-                    info.ProductPhone = "";
+                    info.ProductCode = "";
                 }
-                if (string.IsNullOrEmpty(info.ProductEmail))
+                if (string.IsNullOrEmpty(info.MeasurementType.ToString()))
                 {
-                    info.ProductEmail = "";
+                    info.MeasurementType = 0;
+                }
+                if (string.IsNullOrEmpty(info.BBD.ToString()))
+                {
+                    info.BBD = 0;
+                }
+                if (string.IsNullOrEmpty(info.Tare.ToString()))
+                {
+                    info.Tare = 0;
                 }
 
                 info.Enabled = Convert.ToBoolean(enabled);

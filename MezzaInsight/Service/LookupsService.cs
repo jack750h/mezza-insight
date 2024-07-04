@@ -41,5 +41,17 @@ namespace Service
         {
             return repo.GetProducts();
         }
+
+        public List<MeasurementType> GetMeasurementTypes()
+        {
+            return repo.GetMeasurementTypes();
+        }
+
+        public List<ProductCategory> GetProductCategorys()
+        {
+            return repo.GetProductCategorys();
+        }
+        
+
     }
 }
