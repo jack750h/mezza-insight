@@ -280,7 +280,7 @@ namespace Repository
             List<ParmStruct> parms = new List<ParmStruct>
             {
                 new ParmStruct("ProductCategoryID", SqlDbType.Int, 0, info.ProductCategoryID, ParameterDirection.Input),
-                new ParmStruct("ProductCategory", SqlDbType.VarChar, 50, info.ProductCategory, ParameterDirection.Input),
+                new ParmStruct("ProductCategory", SqlDbType.VarChar, 50, info.ProductCategory, ParameterDirection.Input)
             };
 
             return db.SendData("spEditCategory", parms) > 0;
@@ -291,10 +291,12 @@ namespace Repository
             return new Category
             {
                 ProductCategoryID = Convert.ToInt32(row["ProductCategoryID"]),
-                ProductCategory = row["ProductCategory"].ToString(),
+                ProductCategory = row["ProductCategory"].ToString()
 
             };
         }
         #endregion
+
+
     }
 }

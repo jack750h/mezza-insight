@@ -36,9 +36,6 @@ namespace Model
         [Display(Name = "Net Wgt lbs")]
         public decimal NetWgt { get; set; }
 
-        [Display(Name = "Tare (lbs)")]
-        public decimal Tare { get; set; }
-
         [Display(Name = "Record DateTime")]
         public string RecDateTime { get; set; }
 

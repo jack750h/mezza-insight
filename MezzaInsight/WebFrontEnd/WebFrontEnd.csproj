@@ -253,6 +253,7 @@
     <Content Include="Views\Setup\EditCategory.cshtml" />
     <Content Include="Views\Production\ManageProduction.cshtml" />
     <Content Include="Views\Production\ProductionByDates.cshtml" />
+    <Content Include="Views\Production\ProductionByDatesResult.cshtml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
