@@ -5,7 +5,7 @@
 }
 <div class="card border-dark">
     <div class="card-body">
-        @Html.ActionLink("Back", "Index", "Setup", null, new { @class = "btn btn-danger mb-3", @style = "display:block;" })
+        @Html.ActionLink("Back", "ProductSetup", "Setup", null, new { @class = "btn btn-danger mb-3", @style = "display:block;" })
         <h2>List of Client</h2>
         <br />
         <p>
@@ -69,7 +69,7 @@
                             @Html.DisplayFor(modelItem => item.Enabled)
                         </td>
                         <td>
-                            @Html.ActionLink("Edit", "EditProduct", new { ClientID = item.ProductID }, new { @class = "btn btn-warning" })
+                            @Html.ActionLink("Edit", "EditProduct", new { ProductID = item.ProductID }, new { @class = "btn btn-warning" })
                         </td>
                     </tr>
                 }

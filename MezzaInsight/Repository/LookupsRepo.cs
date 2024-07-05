@@ -182,7 +182,8 @@ namespace Repository
             return new MeasurementType
             {
                 MeasurementTypeID = Convert.ToInt32(row["MeasurementTypeID"]),
-                TypeName = row["MeasurementTypeID"].ToString() + " - " + row["MeasurementType"].ToString()
+                TypeName = row["MeasurementType"].ToString()
+                //TypeName = row["MeasurementTypeID"].ToString() + " - " + row["MeasurementType"].ToString()
             };
         }
 
@@ -210,7 +211,8 @@ namespace Repository
             return new ProductCategory
             {
                 ProductCategoryID = Convert.ToInt32(row["ProductCategoryID"]),
-                CategoryName = row["ProductCategoryID"].ToString() + " - " + row["ProductCategory"].ToString()
+                CategoryName = row["ProductCategory"].ToString()
+                //CategoryName = row["ProductCategoryID"].ToString() + " - " + row["ProductCategory"].ToString()
             };
         }
 

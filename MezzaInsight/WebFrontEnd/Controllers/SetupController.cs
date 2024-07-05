@@ -382,7 +382,7 @@ namespace WebFrontEnd.Controllers
         }
 
         [HttpPost]
-        public ActionResult CreateProduct(Product info, int enabled)
+        public ActionResult CreateProduct(Product info, int enabled, int prodCategory, int measurementType)
         {
             if (Session["Username"] == null)
             {
@@ -391,6 +391,9 @@ namespace WebFrontEnd.Controllers
             else
             {
                 ViewBag.Product = lookups.GetProducts();
+
+                info.MeasurementType = measurementType;
+                info.ProductCategory = prodCategory;
 
                 if (string.IsNullOrEmpty(info.ProductName) || string.IsNullOrWhiteSpace(info.ProductName) || info.ProductName.Length > 50)
                 {
@@ -426,10 +429,75 @@ namespace WebFrontEnd.Controllers
                     return View(info);
                 }
 
-                return RedirectToAction("ListProducts");
+                return RedirectToAction("ListProduct");
             }
         }
 
+        public ActionResult EditProduct(int ProductID)
+        {
+            if (Session["Username"] == null)
+            {
+                return RedirectToAction("NoPermission", "Login");
+            }
+            else
+            {
+                ViewBag.MeasurementType = lookups.GetMeasurementTypes();
+                ViewBag.ProdCategory = lookups.GetProductCategorys();
+                ViewBag.Enabled = lookups.GetEnabled();
+                return View(service.GetProduct(ProductID));
+            }
+        }
+
+        [HttpPost]
+        public ActionResult EditProduct(Product info, string prodCategory, string measurementType)
+        {
+            if (Session["Username"] == null)
+            {
+                return RedirectToAction("NoPermission", "Login");
+            }
+            else
+            {
+                ViewBag.Product = lookups.GetProducts();
+
+                //info.MeasurementType = measurementType;
+                //info.ProductCategory = prodCategory;
+
+                if (string.IsNullOrEmpty(info.ProductName) || string.IsNullOrWhiteSpace(info.ProductName) || info.ProductName.Length > 50)
+                {
+                    ViewBag.Msg = "Product Name is required.";
+                    return View(info);
+                }
+                if (string.IsNullOrEmpty(info.ProductCategory.ToString()))
+                {
+                    info.ProductCategory = 0;
+                }
+                if (string.IsNullOrEmpty(info.ProductCode))
+                {
+                    info.ProductCode = "";
+                }
+                if (string.IsNullOrEmpty(info.MeasurementType.ToString()))
+                {
+                    info.MeasurementType = 0;
+                }
+                if (string.IsNullOrEmpty(info.BBD.ToString()))
+                {
+                    info.BBD = 0;
+                }
+                if (string.IsNullOrEmpty(info.Tare.ToString()))
+                {
+                    info.Tare = 0;
+                }
+
+                //info.Enabled = Convert.ToBoolean(enabled);
+                if (!service.EditProduct(info))
+                {
+                    ViewBag.Msg = "There was a problem creating that Product, please try again or contact your system administrators.";
+                    return View(info);
+                }
+
+                return RedirectToAction("ListProduct");
+            }
+        }
         #endregion
     }
 }

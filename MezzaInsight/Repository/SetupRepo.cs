@@ -190,10 +190,9 @@ namespace Repository
         {
             List<ParmStruct> parms = new List<ParmStruct>
             {
-                new ParmStruct("ProductName", SqlDbType.VarChar, 50, info.ProductName, ParameterDirection.Input),
                 new ParmStruct("ProductCategory", SqlDbType.Int, 0, info.ProductCategory, ParameterDirection.Input),
                 new ParmStruct("ProductCode", SqlDbType.VarChar, 50, info.ProductCode, ParameterDirection.Input),
-                new ParmStruct("ProductName", SqlDbType.VarChar, 50, info.ProductCode, ParameterDirection.Input),
+                new ParmStruct("ProductName", SqlDbType.VarChar, 50, info.ProductName, ParameterDirection.Input),
                 new ParmStruct("MeasurementType", SqlDbType.Int, 0, info.MeasurementType, ParameterDirection.Input),
                 new ParmStruct("@Enabled", SqlDbType.Int, 0, Convert.ToInt32(info.Enabled), ParameterDirection.Input),
                 new ParmStruct("@BBD", SqlDbType.Int, 0, Convert.ToInt32(info.BBD), ParameterDirection.Input),
@@ -207,10 +206,10 @@ namespace Repository
         {
             List<ParmStruct> parms = new List<ParmStruct>
             {
-                new ParmStruct("ProductName", SqlDbType.VarChar, 50, info.ProductName, ParameterDirection.Input),
+                new ParmStruct("@ProductID", SqlDbType.Int, 0, info.ProductID, ParameterDirection.Input),
                 new ParmStruct("ProductCategory", SqlDbType.Int, 0, info.ProductCategory, ParameterDirection.Input),
                 new ParmStruct("ProductCode", SqlDbType.VarChar, 50, info.ProductCode, ParameterDirection.Input),
-                new ParmStruct("ProductName", SqlDbType.VarChar, 50, info.ProductCode, ParameterDirection.Input),
+                new ParmStruct("ProductName", SqlDbType.VarChar, 50, info.ProductName, ParameterDirection.Input),
                 new ParmStruct("MeasurementType", SqlDbType.Int, 0, info.MeasurementType, ParameterDirection.Input),
                 new ParmStruct("@Enabled", SqlDbType.Int, 0, Convert.ToInt32(info.Enabled), ParameterDirection.Input),
                 new ParmStruct("@BBD", SqlDbType.Int, 0, Convert.ToInt32(info.BBD), ParameterDirection.Input),

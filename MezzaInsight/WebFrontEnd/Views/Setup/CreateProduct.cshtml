@@ -16,7 +16,7 @@
         <div class="form-group">
             @Html.LabelFor(model => model.ProductCategory, htmlAttributes: new { @class = "control-label col-md-2" })
             <div class="col-md-10">
-                @Html.DropDownList("prodCategory", new SelectList(ViewBag.ProdCategory, "CategoryName", "ProductCategoryID"), new { @class = "form-control" })
+                @Html.DropDownList("prodCategory", new SelectList(ViewBag.ProdCategory, "ProductCategoryID", "CategoryName", "ProductCategoryID"), new { @class = "form-control" })
             </div>
         </div>
 
@@ -37,7 +37,7 @@
         <div class="form-group">
             @Html.LabelFor(model => model.MeasurementType, htmlAttributes: new { @class = "control-label col-md-2" })
             <div class="col-md-10">
-                @Html.DropDownList("measurementType", new SelectList(ViewBag.MeasurementType, "TypeName", "MeasurementTypeID"), new { @class = "form-control" })
+                @Html.DropDownList("measurementType", new SelectList(ViewBag.MeasurementType, "MeasurementTypeID", "TypeName", "MeasurementTypeID"), new { @class = "form-control" })
             </div>
         </div>
 
