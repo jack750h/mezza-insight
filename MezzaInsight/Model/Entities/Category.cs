@@ -12,7 +12,7 @@ namespace Model
         public int ProductCategoryID { get; set; }
 
         [Display(Name = "Category")]
-        public int ProductCategory { get; set; }
+        public string ProductCategory { get; set; }
 
 
     }

@@ -237,5 +237,64 @@ namespace Repository
         }
         #endregion
 
+        #region Categorys
+        public List<Category> GetCategorys()
+        {
+            List<Category> info = new List<Category>();
+
+            DataTable dt = db.GetData("spGetCategorys");
+
+            foreach (DataRow row in dt.Rows)
+            {
+                info.Add(PopulateCategoryObj(row));
+            }
+
+            return info;
+        }
+
+        public Category GetCategory(int CategoryID)
+        {
+            List<ParmStruct> parms = new List<ParmStruct>
+            {
+                new ParmStruct("@CategoryID", SqlDbType.Int, 0, CategoryID, ParameterDirection.Input)
+            };
+
+            DataTable dt = db.GetData("spGetCategory", parms);
+
+            return PopulateCategoryObj(dt.Rows[0]);
+        }
+
+        public bool CreateCategory(Category info)
+        {
+            List<ParmStruct> parms = new List<ParmStruct>
+            {
+                new ParmStruct("ProductCategory", SqlDbType.VarChar, 50, info.ProductCategory, ParameterDirection.Input),
+
+            };
+
+            return db.SendData("spCreateCategory", parms) > 0;
+        }
+
+        public bool EditCategory(Category info)
+        {
+            List<ParmStruct> parms = new List<ParmStruct>
+            {
+                new ParmStruct("ProductCategoryID", SqlDbType.Int, 0, info.ProductCategoryID, ParameterDirection.Input),
+                new ParmStruct("ProductCategory", SqlDbType.VarChar, 50, info.ProductCategory, ParameterDirection.Input),
+            };
+
+            return db.SendData("spEditCategory", parms) > 0;
+        }
+
+        private static Category PopulateCategoryObj(DataRow row)
+        {
+            return new Category
+            {
+                ProductCategoryID = Convert.ToInt32(row["ProductCategoryID"]),
+                ProductCategory = row["ProductCategory"].ToString(),
+
+            };
+        }
+        #endregion
     }
 }

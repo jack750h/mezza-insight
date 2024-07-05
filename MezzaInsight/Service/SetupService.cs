@@ -85,5 +85,26 @@ namespace Service
         }
         #endregion
 
+        #region Categorys
+        public List<Category> GetCategorys()
+        {
+            return repo.GetCategorys();
+        }
+
+        public Category GetCategory(int CategoryID)
+        {
+            return repo.GetCategory(CategoryID);
+        }
+
+        public bool CreateCategory(Category info)
+        {
+            return repo.CreateCategory(info);
+        }
+
+        public bool EditCategory(Category info)
+        {
+            return repo.EditCategory(info);
+        }
+        #endregion
     }
 }

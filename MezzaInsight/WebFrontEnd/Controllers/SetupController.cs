@@ -499,5 +499,103 @@ namespace WebFrontEnd.Controllers
             }
         }
         #endregion
+
+        #region Category
+        public ActionResult ListCategory()
+        {
+            if (Session["Username"] == null)
+                return RedirectToAction("NoPermission", "Login");
+
+            return View(service.GetCategorys());
+        }
+
+        public ActionResult CreateCategory()
+        {
+            if (Session["Username"] == null)
+            {
+                return RedirectToAction("NoPermission", "Login");
+            }
+            else
+            {
+                ViewBag.Enabled = lookups.GetEnabled();
+                ViewBag.ProdCategory = lookups.GetProductCategorys();
+                return View(new Category());
+            }
+        }
+
+        [HttpPost]
+        public ActionResult CreateCategory(Category info)
+        {
+            if (Session["Username"] == null)
+            {
+                return RedirectToAction("NoPermission", "Login");
+            }
+            else
+            {
+                ViewBag.Category = lookups.GetProductCategorys();
+
+
+                if (string.IsNullOrEmpty(info.ProductCategory) || string.IsNullOrWhiteSpace(info.ProductCategory) || info.ProductCategory.Length > 50)
+                {
+                    ViewBag.Msg = "Category Name is required.";
+                    return View(info);
+                }
+
+
+                if (!service.CreateCategory(info))
+                {
+                    ViewBag.Msg = "There was a problem saving that Category, please try again or contact your system administrators.";
+                    return View(info);
+                }
+
+                return RedirectToAction("ListCategory");
+            }
+        }
+
+        public ActionResult EditCategory(int CategoryID)
+        {
+            if (Session["Username"] == null)
+            {
+                return RedirectToAction("NoPermission", "Login");
+            }
+            else
+            {
+                ViewBag.ProdCategory = lookups.GetProductCategorys();
+                return View(service.GetCategory(CategoryID));
+            }
+        }
+
+        [HttpPost]
+        public ActionResult EditCategory(Category info, string prodCategory, string measurementType)
+        {
+            if (Session["Username"] == null)
+            {
+                return RedirectToAction("NoPermission", "Login");
+            }
+            else
+            {
+                ViewBag.Category = lookups.GetProductCategorys();
+
+                //info.MeasurementType = measurementType;
+                //info.CategoryCategory = prodCategory;
+
+                if (string.IsNullOrEmpty(info.ProductCategory) || string.IsNullOrWhiteSpace(info.ProductCategory) || info.ProductCategory.Length > 50)
+                {
+                    ViewBag.Msg = "Category Name is required.";
+                    return View(info);
+                }
+
+                //info.Enabled = Convert.ToBoolean(enabled);
+                if (!service.EditCategory(info))
+                {
+                    ViewBag.Msg = "There was a problem creating that Category, please try again or contact your system administrators.";
+                    return View(info);
+                }
+
+                return RedirectToAction("ListCategory");
+            }
+        }
+
+        #endregion
     }
 }

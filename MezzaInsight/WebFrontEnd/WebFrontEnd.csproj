@@ -215,6 +215,7 @@
     <Compile Include="Controllers\DataController.cs" />
     <Compile Include="Controllers\HomeController.cs" />
     <Compile Include="Controllers\LoginController.cs" />
+    <Compile Include="Controllers\ProductionController.cs" />
     <Compile Include="Controllers\SetupController.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
@@ -247,6 +248,11 @@
     <Content Include="Views\Setup\ListProduct.cshtml" />
     <Content Include="Views\Setup\CreateProduct.cshtml" />
     <Content Include="Views\Setup\EditProduct.cshtml" />
+    <Content Include="Views\Setup\ListCategory.cshtml" />
+    <Content Include="Views\Setup\CreateCategory.cshtml" />
+    <Content Include="Views\Setup\EditCategory.cshtml" />
+    <Content Include="Views\Production\ManageProduction.cshtml" />
+    <Content Include="Views\Production\ProductionByDates.cshtml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>

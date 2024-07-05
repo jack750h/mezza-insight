@@ -1,0 +1,42 @@
+﻿
+@{
+    ViewBag.Title = "ProductionByDates";
+}
+
+<div class="card border-dark">
+    <div class="card-body">
+        @Html.ActionLink("Back", "ManageProduction", "Production", null, new { @class = "btn btn-danger mb-3", @style = "display:block;" })
+        <h2>Select Date Range</h2>
+
+        @using (Html.BeginForm())
+        {
+            <div class="form-horizontal">
+
+                <br />
+                <div class="form-group">
+                    Start Date:
+                    <div class="col">
+                        @Html.TextBox("startDate", (string)ViewBag.StartDate.ToString("yyyy-MM-dd"), new { @type = "date", @class = "form-control border-dark" })
+                    </div>
+                </div>
+                <br />
+                <div class="form-group">
+                    Start Date:
+                    <div class="col">
+                        @Html.TextBox("EndDate", (string)ViewBag.EndDate.ToString("yyyy-MM-dd"), new { @type = "date", @class = "form-control border-dark" })
+                    </div>
+                </div>
+                <br />
+                <div class="text-danger">
+                    @ViewBag.Msg
+                </div>
+                <br />
+                <div class="form-group">
+                    <div class="col-md-offset-2 col-md-10">
+                        <input type="submit" value="Go" class="btn btn-success" />
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

@@ -43,6 +43,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Entities\AccessLevel.cs" />
+    <Compile Include="Entities\Category.cs" />
     <Compile Include="Entities\ProductCategory.cs" />
     <Compile Include="Entities\MeasurementType.cs" />
     <Compile Include="Entities\Enabled.cs" />
