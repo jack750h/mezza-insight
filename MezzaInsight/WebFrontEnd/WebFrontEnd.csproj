@@ -257,6 +257,7 @@
     <Content Include="Views\Production\ProductionByRoomAndDates.cshtml" />
     <Content Include="Views\Production\ProductionByRoomAndDatesResult.cshtml" />
     <Content Include="Views\Production\ProductionByDatesReport.cshtml" />
+    <Content Include="Views\Production\ProductionByDatesReportGo.cshtml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
@@ -267,7 +268,6 @@
   <ItemGroup>
     <Folder Include="App_Data\" />
     <Folder Include="Models\" />
-    <Folder Include="Reports\" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Model\Model.csproj">
@@ -282,6 +282,9 @@
       <Project>{223b4e79-74f7-4103-bf33-eec6fe22b2da}</Project>
       <Name>Types</Name>
     </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Reports\ProductionByDates.rdlc" />
   </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>

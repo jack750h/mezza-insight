@@ -85,7 +85,11 @@ namespace WebFrontEnd.Controllers
             List<Production> info = service.GetProductionByDates(startDate.Value, endDate.Value);
             ViewBag.Count = info.Count;
             ViewBag.ReportViewer = GenerateProductionByDates(info);
-            return View("ProductionByDatesReport");
+
+            TempData["ProductionStartDate"] = startDate.Value;
+            TempData["ProductionEndDate"] = endDate.Value;
+
+            return View("ProductionByDatesReportGo");
         }
 
         private ReportViewer GenerateProductionByDates(List<Production> info)
@@ -103,7 +107,7 @@ namespace WebFrontEnd.Controllers
             return reportViewer;
         }
 
-        public ActionResult ProductionByDatesReport()
+        public ActionResult ProductionByDatesReportGo()
         {
             if (Session["Username"] == null)
                 return RedirectToAction("NoPermission", "Login");
