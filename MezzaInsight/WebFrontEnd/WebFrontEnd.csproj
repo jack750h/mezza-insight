@@ -254,6 +254,9 @@
     <Content Include="Views\Production\ManageProduction.cshtml" />
     <Content Include="Views\Production\ProductionByDates.cshtml" />
     <Content Include="Views\Production\ProductionByDatesResult.cshtml" />
+    <Content Include="Views\Production\ProductionByRoomAndDates.cshtml" />
+    <Content Include="Views\Production\ProductionByRoomAndDatesResult.cshtml" />
+    <Content Include="Views\Production\ProductionByDatesReport.cshtml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
@@ -264,6 +267,7 @@
   <ItemGroup>
     <Folder Include="App_Data\" />
     <Folder Include="Models\" />
+    <Folder Include="Reports\" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Model\Model.csproj">

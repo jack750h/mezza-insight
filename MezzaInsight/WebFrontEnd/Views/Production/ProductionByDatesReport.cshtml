@@ -1,0 +1,29 @@
+﻿@using ReportViewerForMvc;
+@{
+    ViewBag.Title = "Production By Dates Report";
+}
+<div class="card border-dark">
+    <div class="card-body">
+        @Html.ActionLink("Back", "ManageProduction", "Production", null, new { @class = "btn btn-danger mb-3", @style = "display:block;" })
+        <h2 class="card-text text-center">Production Report between @ViewBag.StartDate and @ViewBag.EndDate</h2>
+    </div>
+</div>
+<br />
+@if ((int)ViewBag.Count > 0)
+{
+    <div class="card border-dark">
+        <div class="card-body text-center">
+            <div class="text-center">
+                @Html.ReportViewer(ViewBag.ReportViewer as Microsoft.Reporting.WebForms.ReportViewer, new { @style = "height:60vh;width:100%;background-color:white;" })
+            </div>
+        </div>
+    </div>
+}
+else
+{
+    <div class="card border-dark">
+        <div class="card-body text-center">
+            <h3>There are no results.</h3>
+        </div>
+    </div>
+}

@@ -21,7 +21,7 @@ namespace Repository
 
         #region Production
 
-        public List<Production> GetProductionByDate(DateTime? startDate, DateTime? endDate)
+        public List<Production> GetProductionByDates(DateTime? startDate, DateTime? endDate)
         {
             List<Production> info = new List<Production>();
 
@@ -56,6 +56,57 @@ namespace Repository
                 TareWgt = Convert.ToDecimal(row["TareWgt"]),
                 NetWgt = Convert.ToDecimal(row["NetWgt"]),
                 RecDateTime = row["RecDateTime"].ToString(),
+                DeviceID = Convert.ToInt32(row["DeviceID"]),
+                DeviceName = row["DeviceName"].ToString()
+
+            };
+        }
+
+        public List<Production> GetProductionByRoomAndDates(DateTime? startDate, DateTime? endDate, int deviceID)
+        {
+            List<Production> info = new List<Production>();
+
+            List<ParmStruct> parms = new List<ParmStruct>
+            {
+                new ParmStruct("StartDate", SqlDbType.DateTime, 0, startDate, ParameterDirection.Input),
+                new ParmStruct("EndDate", SqlDbType.DateTime, 0, endDate, ParameterDirection.Input),
+                new ParmStruct("DeviceID", SqlDbType.Int, 0, deviceID, ParameterDirection.Input)
+            };
+
+            DataTable dt = db.GetData("spGetProductionByDeviceAndDates", parms);
+
+            foreach (DataRow row in dt.Rows)
+            {
+                info.Add(PopulateProductionObj(row));
+            }
+
+            return info;
+        }
+
+
+        #endregion
+
+        #region Device
+
+        public List<Device> GetProductionDevices()
+        {
+            List<Device> info = new List<Device>();
+
+            DataTable dt = db.GetData("spGetProductionDevices");
+
+            foreach (DataRow row in dt.Rows)
+            {
+                info.Add(PopulateDeviceObj(row));
+            }
+
+            return info;
+        }
+
+
+        private static Device PopulateDeviceObj(DataRow row)
+        {
+            return new Device
+            {
                 DeviceID = Convert.ToInt32(row["DeviceID"]),
                 DeviceName = row["DeviceName"].ToString()
 

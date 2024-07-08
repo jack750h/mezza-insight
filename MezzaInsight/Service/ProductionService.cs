@@ -20,9 +20,21 @@ namespace Service
         }
 
         #region Production
-        public List<Production> GetProductionByDate(DateTime? startDate, DateTime? endDate)
+        public List<Production> GetProductionByDates(DateTime? startDate, DateTime? endDate)
         {
-            return repo.GetProductionByDate(startDate, endDate);
+            return repo.GetProductionByDates(startDate, endDate);
+        }
+        
+        public List<Production> GetProductionByRoomAndDates(DateTime? startDate, DateTime? endDate, int deviceID)
+        {
+            return repo.GetProductionByRoomAndDates(startDate, endDate, deviceID);
+        }
+        #endregion
+
+        #region Device
+        public List<Device> GetProductionDevices()
+        {
+            return repo.GetProductionDevices();
         }
 
         #endregion
