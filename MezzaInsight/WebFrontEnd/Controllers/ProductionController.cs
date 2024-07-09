@@ -82,14 +82,10 @@ namespace WebFrontEnd.Controllers
             ViewBag.StartDate = startDate.Value.ToString("yyyy-MM-dd");
             ViewBag.EndDate = endDate.Value.ToString("yyyy-MM-dd");
 
-            List<Production> info = service.GetProductionByDates(startDate.Value, endDate.Value);
-            ViewBag.Count = info.Count;
-            ViewBag.ReportViewer = GenerateProductionByDates(info);
-
             TempData["ProductionStartDate"] = startDate.Value;
             TempData["ProductionEndDate"] = endDate.Value;
 
-            return View("ProductionByDatesReportGo");
+            return RedirectToAction("ProductionByDatesReportGo" , new { startDate=startDate.Value, endDate=endDate.Value});
         }
 
         private ReportViewer GenerateProductionByDates(List<Production> info)
@@ -107,7 +103,7 @@ namespace WebFrontEnd.Controllers
             return reportViewer;
         }
 
-        public ActionResult ProductionByDatesReportGo()
+        public ActionResult ProductionByDatesReportGo(DateTime? startDate, DateTime? endDate)
         {
             if (Session["Username"] == null)
                 return RedirectToAction("NoPermission", "Login");
@@ -116,6 +112,10 @@ namespace WebFrontEnd.Controllers
                 TempData["ProductionStartDate"] = (DateTime)TempData["ProductionStartDate"];
                 TempData["ProductionEndDate"] = (DateTime)TempData["ProductionEndDate"];
 
+
+                List<Production> info = service.GetProductionByDates(startDate.Value, endDate.Value);
+                ViewBag.Count = info.Count;
+                ViewBag.ReportViewer = GenerateProductionByDates(info);
                 return View();
             }
         }
@@ -165,6 +165,56 @@ namespace WebFrontEnd.Controllers
             ViewBag.EndDate = endDate;
             return View("ProductionByRoomAndDatesResult", service.GetProductionByRoomAndDates(startDate, endDate, deviceID));
         }
-        
+
+        public ActionResult ProductionByRoomAndDatesReport(DateTime? startDate, DateTime? endDate, int deviceID)
+        {
+            if (Session["Username"] == null)
+                return RedirectToAction("NoPermission", "Login");
+
+
+            ViewBag.StartDate = startDate.Value.ToString("yyyy-MM-dd");
+            ViewBag.EndDate = endDate.Value.ToString("yyyy-MM-dd");
+            ViewBag.DeviceID = deviceID;
+
+            List<Production> info = service.GetProductionByRoomAndDates(startDate.Value, endDate.Value, deviceID);
+            ViewBag.Count = info.Count;
+            ViewBag.ReportViewer = GenerateProductionByRoomAndDates(info);
+
+            TempData["ProductionStartDate"] = startDate.Value;
+            TempData["ProductionEndDate"] = endDate.Value;
+            TempData["ProductionDeviceID"] = deviceID;
+
+            return View("ProductionByRoomAndDatesReportGo");
+        }
+
+        private ReportViewer GenerateProductionByRoomAndDates(List<Production> info)
+        {
+            ReportViewer reportViewer = new ReportViewer
+            {
+                ProcessingMode = ProcessingMode.Local,
+                AsyncRendering = false,
+                SizeToReportContent = true
+            };
+
+            reportViewer.LocalReport.ReportPath = Request.MapPath(Request.ApplicationPath) + @"\Reports\ProductionByRoomAndDates.rdlc";
+            reportViewer.LocalReport.DataSources.Add(new ReportDataSource("ProductionInfo", info));
+
+            return reportViewer;
+        }
+
+        public ActionResult ProductionByRoomAndDatesReportGo()
+        {
+            if (Session["Username"] == null)
+                return RedirectToAction("NoPermission", "Login");
+            else
+            {
+                TempData["ProductionStartDate"] = (DateTime)TempData["ProductionStartDate"];
+                TempData["ProductionEndDate"] = (DateTime)TempData["ProductionEndDate"];
+                TempData["ProductionDeviceID"] = (Int32)TempData["ProductionDeviceID"];
+
+                return View();
+            }
+        }
+
     }
 }

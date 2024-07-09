@@ -284,6 +284,7 @@
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
+    <EmbeddedResource Include="Reports\ProductionByRoomAndDates.rdlc" />
     <EmbeddedResource Include="Reports\ProductionByDates.rdlc" />
   </ItemGroup>
   <PropertyGroup>
