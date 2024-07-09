@@ -1067,7 +1067,7 @@
             </Style>
           </Tablix>
         </ReportItems>
-        <Height>1.22488in</Height>
+        <Height>1.08578in</Height>
         <Style />
       </Body>
       <Width>9.63647in</Width>
@@ -1139,9 +1139,9 @@
                 </Paragraph>
               </Paragraphs>
               <rd:DefaultName>Textbox1</rd:DefaultName>
-              <Left>6.31424cm</Left>
+              <Left>0cm</Left>
               <Height>1.18208cm</Height>
-              <Width>16.9324cm</Width>
+              <Width>24.47664cm</Width>
               <ZIndex>1</ZIndex>
               <Style>
                 <Border>
@@ -1175,23 +1175,10 @@
       </Page>
     </ReportSection>
   </ReportSections>
-  <ReportParameters>
-    <ReportParameter Name="SumHours">
-      <DataType>Float</DataType>
-      <Prompt>ReportParameter1</Prompt>
-    </ReportParameter>
-  </ReportParameters>
   <ReportParametersLayout>
     <GridLayoutDefinition>
       <NumberOfColumns>4</NumberOfColumns>
       <NumberOfRows>2</NumberOfRows>
-      <CellDefinitions>
-        <CellDefinition>
-          <ColumnIndex>0</ColumnIndex>
-          <RowIndex>0</RowIndex>
-          <ParameterName>SumHours</ParameterName>
-        </CellDefinition>
-      </CellDefinitions>
     </GridLayoutDefinition>
   </ReportParametersLayout>
   <rd:ReportUnitType>Cm</rd:ReportUnitType>

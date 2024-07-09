@@ -4,6 +4,7 @@ using Model;
 using Service;
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
@@ -16,7 +17,6 @@ namespace WebFrontEnd.Controllers
         private readonly ProductionService service = new ProductionService();
         private readonly LookupsService lookups = new LookupsService();
 
-        // GET: Production
         public ActionResult ManageProduction()
         {
             if (Session["Username"] == null)
@@ -67,28 +67,47 @@ namespace WebFrontEnd.Controllers
                 ViewBag.Msg = "End Date cannot be before Start Date!";
                 return View();
             }
+
             ViewBag.StartDate = startDate;
             ViewBag.EndDate = endDate;
-            return View("ProductionByDatesResult", service.GetProductionByDates(startDate, endDate));
+
+            return RedirectToAction("ProductionByDatesResult", new { startDate, endDate });
         }
 
-        
-        public ActionResult ProductionByDatesReport(DateTime? startDate, DateTime? endDate)
+        public ActionResult ProductionByDatesResult(DateTime startDate, DateTime endDate)
         {
             if (Session["Username"] == null)
                 return RedirectToAction("NoPermission", "Login");
 
+            ViewBag.StartDate = startDate;
+            ViewBag.EndDate = endDate;
 
-            ViewBag.StartDate = startDate.Value.ToString("yyyy-MM-dd");
-            ViewBag.EndDate = endDate.Value.ToString("yyyy-MM-dd");
-
-            TempData["ProductionStartDate"] = startDate.Value;
-            TempData["ProductionEndDate"] = endDate.Value;
-
-            return RedirectToAction("ProductionByDatesReportGo" , new { startDate=startDate.Value, endDate=endDate.Value});
+            return View(service.GetProductionByDates(startDate, endDate));
         }
 
-        private ReportViewer GenerateProductionByDates(List<Production> info)
+        public ActionResult ProductionByDatesReport(DateTime startDate, DateTime endDate)
+        {
+            if (Session["Username"] == null)
+                return RedirectToAction("NoPermission", "Login");
+
+            try
+            {
+                List<Production> info = service.GetProductionByDates(startDate, endDate);
+                ViewBag.Count = info.Count;
+                ViewBag.ReportViewer = GenerateProductionByDates(info, startDate, endDate);
+                ViewBag.StartDate = startDate.ToShortDateString();
+                ViewBag.EndDate = endDate.ToShortDateString();
+            }
+            catch (Exception ex)
+            {
+                // Log exception here
+                ViewBag.ErrorMessage = ex.Message;
+            }
+
+            return View();
+        }
+
+        private ReportViewer GenerateProductionByDates(List<Production> info, DateTime startDate, DateTime endDate)
         {
             ReportViewer reportViewer = new ReportViewer
             {
@@ -97,28 +116,45 @@ namespace WebFrontEnd.Controllers
                 SizeToReportContent = true
             };
 
-            reportViewer.LocalReport.ReportPath = Request.MapPath(Request.ApplicationPath) + @"\Reports\ProductionByDates.rdlc";
-            reportViewer.LocalReport.DataSources.Add(new ReportDataSource("ProductionInfo", info));
+            try
+            {
+                string reportPath = Request.MapPath(Request.ApplicationPath) + @"\Reports\ProductionByDates.rdlc";
+
+                if (!System.IO.File.Exists(reportPath))
+                {
+                    throw new FileNotFoundException("RDLC file not found", reportPath);
+                }
+
+                reportViewer.LocalReport.ReportPath = reportPath;
+                reportViewer.LocalReport.DataSources.Add(new ReportDataSource("ProductionInfo", info));
+
+                // Render the report to force processing and catch internal errors
+                reportViewer.LocalReport.Refresh();
+                byte[] bytes = reportViewer.LocalReport.Render("PDF");
+
+                if (bytes == null || bytes.Length == 0)
+                {
+                    ViewBag.ErrorMessage = "Failed to render report.";
+                }
+            }
+            catch (FileNotFoundException ex)
+            {
+                ViewBag.ErrorMessage = $"File not found: {ex.FileName}";
+            }
+            catch (Exception ex)
+            {
+                // Catch inner exceptions for detailed logging
+                while (ex.InnerException != null)
+                {
+                    ex = ex.InnerException;
+                }
+                ViewBag.ErrorMessage = $"An error occurred during local report processing: {ex.Message}";
+            }
 
             return reportViewer;
         }
 
-        public ActionResult ProductionByDatesReportGo(DateTime? startDate, DateTime? endDate)
-        {
-            if (Session["Username"] == null)
-                return RedirectToAction("NoPermission", "Login");
-            else
-            {
-                TempData["ProductionStartDate"] = (DateTime)TempData["ProductionStartDate"];
-                TempData["ProductionEndDate"] = (DateTime)TempData["ProductionEndDate"];
 
-
-                List<Production> info = service.GetProductionByDates(startDate.Value, endDate.Value);
-                ViewBag.Count = info.Count;
-                ViewBag.ReportViewer = GenerateProductionByDates(info);
-                return View();
-            }
-        }
         public ActionResult ProductionByRoomAndDates()
         {
             if (Session["Username"] == null)
@@ -184,7 +220,7 @@ namespace WebFrontEnd.Controllers
             TempData["ProductionEndDate"] = endDate.Value;
             TempData["ProductionDeviceID"] = deviceID;
 
-            return View("ProductionByRoomAndDatesReportGo");
+            return View("ProductionByRoomAndDatesReport");
         }
 
         private ReportViewer GenerateProductionByRoomAndDates(List<Production> info)
@@ -202,19 +238,16 @@ namespace WebFrontEnd.Controllers
             return reportViewer;
         }
 
-        public ActionResult ProductionByRoomAndDatesReportGo()
+        public ActionResult ProductionByRoomAndDatesReport()
         {
             if (Session["Username"] == null)
                 return RedirectToAction("NoPermission", "Login");
-            else
-            {
-                TempData["ProductionStartDate"] = (DateTime)TempData["ProductionStartDate"];
-                TempData["ProductionEndDate"] = (DateTime)TempData["ProductionEndDate"];
-                TempData["ProductionDeviceID"] = (Int32)TempData["ProductionDeviceID"];
 
-                return View();
-            }
+            TempData["ProductionStartDate"] = (DateTime)TempData["ProductionStartDate"];
+            TempData["ProductionEndDate"] = (DateTime)TempData["ProductionEndDate"];
+            TempData["ProductionDeviceID"] = (Int32)TempData["ProductionDeviceID"];
+
+            return View();
         }
-
     }
 }
