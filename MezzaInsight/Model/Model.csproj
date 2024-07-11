@@ -48,10 +48,10 @@
     <Compile Include="Entities\Production.cs" />
     <Compile Include="Entities\ProductCategory.cs" />
     <Compile Include="Entities\MeasurementType.cs" />
-    <Compile Include="Entities\Enabled.cs" />
     <Compile Include="Entities\Login.cs" />
     <Compile Include="Entities\Client.cs" />
     <Compile Include="Entities\Product.cs" />
+    <Compile Include="Entities\Recipe.cs" />
     <Compile Include="Entities\Supplier.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>

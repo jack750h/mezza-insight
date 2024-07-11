@@ -13,7 +13,5 @@ namespace Model
 
         [Display(Name = "Measurement Type")]
         public string TypeName { get; set; }
-
-
     }
 }

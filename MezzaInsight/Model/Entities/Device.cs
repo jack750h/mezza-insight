@@ -13,6 +13,5 @@ namespace Model
 
         [Display(Name = "Name")]
         public string DeviceName { get; set; }
-
     }
 }

@@ -13,7 +13,5 @@ namespace Model
 
         [Display(Name = "Category Name")]
         public string CategoryName { get; set; }
-
-
     }
 }

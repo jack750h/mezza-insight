@@ -53,8 +53,7 @@ namespace Repository
                 new ParmStruct("SupplierName", SqlDbType.VarChar, 50, info.SupplierName, ParameterDirection.Input),
                 new ParmStruct("SupplierAddress", SqlDbType.VarChar, 100, info.SupplierAddress, ParameterDirection.Input),
                 new ParmStruct("SupplierPhone", SqlDbType.VarChar, 50, info.SupplierPhone, ParameterDirection.Input),
-                new ParmStruct("SupplierEmail", SqlDbType.VarChar, 50, info.SupplierEmail, ParameterDirection.Input),
-                new ParmStruct("@Enabled", SqlDbType.Int, 0, Convert.ToInt32(info.Enabled), ParameterDirection.Input)
+                new ParmStruct("SupplierEmail", SqlDbType.VarChar, 50, info.SupplierEmail, ParameterDirection.Input)
             };
 
             return db.SendData("spCreateSupplier", parms) > 0;
@@ -124,7 +123,6 @@ namespace Repository
                 new ParmStruct("ClientAddress", SqlDbType.VarChar, 100, info.ClientAddress, ParameterDirection.Input),
                 new ParmStruct("ClientPhone", SqlDbType.VarChar, 50, info.ClientPhone, ParameterDirection.Input),
                 new ParmStruct("ClientEmail", SqlDbType.VarChar, 50, info.ClientEmail, ParameterDirection.Input),
-                new ParmStruct("@Enabled", SqlDbType.Int, 0, Convert.ToInt32(info.Enabled), ParameterDirection.Input)
             };
 
             return db.SendData("spCreateClient", parms) > 0;
@@ -194,7 +192,6 @@ namespace Repository
                 new ParmStruct("ProductCode", SqlDbType.VarChar, 50, info.ProductCode, ParameterDirection.Input),
                 new ParmStruct("ProductName", SqlDbType.VarChar, 50, info.ProductName, ParameterDirection.Input),
                 new ParmStruct("MeasurementType", SqlDbType.Int, 0, info.MeasurementType, ParameterDirection.Input),
-                new ParmStruct("@Enabled", SqlDbType.Int, 0, Convert.ToInt32(info.Enabled), ParameterDirection.Input),
                 new ParmStruct("@BBD", SqlDbType.Int, 0, Convert.ToInt32(info.BBD), ParameterDirection.Input),
                 new ParmStruct("@Tare", SqlDbType.Decimal, 0, Convert.ToDecimal(info.Tare), ParameterDirection.Input)
             };

@@ -17,11 +17,6 @@ namespace Service
             repo = new LookupsRepo();
         }
 
-        public List<Enabled> GetEnabled()
-        {
-            return repo.GetEnabled();
-        }
-
         public List<Supplier> GetSuppliers()
         {
             return repo.GetSuppliers();

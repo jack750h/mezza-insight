@@ -15,7 +15,6 @@ namespace WebFrontEnd.Controllers
         private readonly SetupService service = new SetupService();
         private readonly LookupsService lookups = new LookupsService();
 
-        // GET: Setup
         public ActionResult Index()
         {
             if (Session["Username"] == null)
@@ -43,14 +42,12 @@ namespace WebFrontEnd.Controllers
             }
             else
             {
-                ViewBag.Enabled = lookups.GetEnabled();
-
                 return View(new Supplier());
             }
         }
 
         [HttpPost]
-        public ActionResult CreateSupplier(Supplier info, int enabled)
+        public ActionResult CreateSupplier(Supplier info)
         {
             if (Session["Username"] == null )
             {
@@ -77,7 +74,6 @@ namespace WebFrontEnd.Controllers
                 {
                     info.SupplierEmail = "";
                 }
-                info.Enabled = Convert.ToBoolean(enabled);
                 if (!service.CreateSupplier(info))
                 {
                     ViewBag.Msg = "There was a problem saving that Supplier, please try again or contact your system administrators.";
@@ -97,8 +93,6 @@ namespace WebFrontEnd.Controllers
             else
             {
                 ViewBag.Supplier = lookups.GetSuppliers();
-                ViewBag.Enabled = lookups.GetEnabled();
-                ViewBag.SupplierEnabled = lookups.GetSupplierEnabled(supplierID);
                 return View(service.GetSupplier(supplierID));
             }
         }
@@ -113,7 +107,6 @@ namespace WebFrontEnd.Controllers
             else
             {
                 ViewBag.Suppliers = lookups.GetSuppliers();
-                ViewBag.Enabled = lookups.GetEnabled();
 
                 if (string.IsNullOrEmpty(info.SupplierName) || string.IsNullOrWhiteSpace(info.SupplierName) || info.SupplierName.Length > 50)
                 {
@@ -205,14 +198,12 @@ namespace WebFrontEnd.Controllers
             }
             else
             {
-                ViewBag.Enabled = lookups.GetEnabled();
-
                 return View(new Client());
             }
         }
 
         [HttpPost]
-        public ActionResult CreateClient(Client info, int enabled)
+        public ActionResult CreateClient(Client info)
         {
             if (Session["Username"] == null)
             {
@@ -239,9 +230,6 @@ namespace WebFrontEnd.Controllers
                 {
                     info.ClientEmail = "";
                 }
-
-                info.Enabled = Convert.ToBoolean(enabled);
-
                 if (!service.CreateClient(info))
                 {
                     ViewBag.Msg = "There was a problem saving that Client, please try again or contact your system administrators.";
@@ -261,7 +249,6 @@ namespace WebFrontEnd.Controllers
             else
             {
                 ViewBag.Client = lookups.GetClients();
-                ViewBag.Enabled = lookups.GetEnabled();
                 return View(service.GetClient(ClientID));
             }
         }
@@ -276,7 +263,6 @@ namespace WebFrontEnd.Controllers
             else
             {
                 ViewBag.Clients = lookups.GetClients();
-                ViewBag.Enabled = lookups.GetEnabled();
 
                 if (string.IsNullOrEmpty(info.ClientName) || string.IsNullOrWhiteSpace(info.ClientName) || info.ClientName.Length > 50)
                 {
@@ -374,7 +360,6 @@ namespace WebFrontEnd.Controllers
             }
             else
             {
-                ViewBag.Enabled = lookups.GetEnabled();
                 ViewBag.MeasurementType = lookups.GetMeasurementTypes();
                 ViewBag.ProdCategory = lookups.GetProductCategorys();
                 return View(new Product());
@@ -382,7 +367,7 @@ namespace WebFrontEnd.Controllers
         }
 
         [HttpPost]
-        public ActionResult CreateProduct(Product info, int enabled, int prodCategory, int measurementType)
+        public ActionResult CreateProduct(Product info, int prodCategory, int measurementType)
         {
             if (Session["Username"] == null)
             {
@@ -420,9 +405,6 @@ namespace WebFrontEnd.Controllers
                 {
                     info.Tare = 0;
                 }
-
-                info.Enabled = Convert.ToBoolean(enabled);
-
                 if (!service.CreateProduct(info))
                 {
                     ViewBag.Msg = "There was a problem saving that Product, please try again or contact your system administrators.";
@@ -443,7 +425,6 @@ namespace WebFrontEnd.Controllers
             {
                 ViewBag.MeasurementType = lookups.GetMeasurementTypes();
                 ViewBag.ProdCategory = lookups.GetProductCategorys();
-                ViewBag.Enabled = lookups.GetEnabled();
                 return View(service.GetProduct(ProductID));
             }
         }
@@ -458,9 +439,6 @@ namespace WebFrontEnd.Controllers
             else
             {
                 ViewBag.Product = lookups.GetProducts();
-
-                //info.MeasurementType = measurementType;
-                //info.ProductCategory = prodCategory;
 
                 if (string.IsNullOrEmpty(info.ProductName) || string.IsNullOrWhiteSpace(info.ProductName) || info.ProductName.Length > 50)
                 {
@@ -487,8 +465,6 @@ namespace WebFrontEnd.Controllers
                 {
                     info.Tare = 0;
                 }
-
-                //info.Enabled = Convert.ToBoolean(enabled);
                 if (!service.EditProduct(info))
                 {
                     ViewBag.Msg = "There was a problem creating that Product, please try again or contact your system administrators.";
@@ -517,7 +493,6 @@ namespace WebFrontEnd.Controllers
             }
             else
             {
-                ViewBag.Enabled = lookups.GetEnabled();
                 ViewBag.ProdCategory = lookups.GetProductCategorys();
                 return View(new Category());
             }
@@ -576,16 +551,11 @@ namespace WebFrontEnd.Controllers
             {
                 ViewBag.Category = lookups.GetProductCategorys();
 
-                //info.MeasurementType = measurementType;
-                //info.CategoryCategory = prodCategory;
-
                 if (string.IsNullOrEmpty(info.ProductCategory) || string.IsNullOrWhiteSpace(info.ProductCategory) || info.ProductCategory.Length > 50)
                 {
                     ViewBag.Msg = "Category Name is required.";
                     return View(info);
                 }
-
-                //info.Enabled = Convert.ToBoolean(enabled);
                 if (!service.EditCategory(info))
                 {
                     ViewBag.Msg = "There was a problem creating that Category, please try again or contact your system administrators.";

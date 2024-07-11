@@ -25,12 +25,6 @@
                         <li class="nav-item">
                             @Html.ActionLink("MezzaInsight", "Index", "Home", new { area = "" }, new { @class = "navbar-brand nav-link active" })
                         </li>
-                        @if ((int)Session["Access"] == 1)
-                        {
-                            <li class="nav-item">
-                                @Html.ActionLink("Manage Accounts", "ManageAccounts", "Login", new { area = "" }, new { @class = "nav-link" })
-                            </li>
-                        }
                     </ul>
                 </div>
                 <div class="collapse navbar-collapse justify-content-end">

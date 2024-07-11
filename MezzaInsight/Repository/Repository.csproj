@@ -45,6 +45,7 @@
     <Compile Include="LookupsRepo.cs" />
     <Compile Include="ProductionRepo.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="RecipeRepo.cs" />
     <Compile Include="SetupRepo.cs" />
   </ItemGroup>
   <ItemGroup>

@@ -18,20 +18,6 @@ namespace Repository
         {
             db = new DataAccess();
         }
-
-        public List<Enabled> GetEnabled()
-        {
-            List<Enabled> info = new List<Enabled>();
-
-            //DataTable dt = db.GetData("spGetSuppliers");
-
-            info.Add(PopulateEnabledObj(0));
-            info.Add(PopulateEnabledObj(1));
-
-            //info.RemoveAt(0);
-
-            return info;
-        }
         #region Suppliers
         public int GetSupplierEnabled(int supplierID)
         {
@@ -41,15 +27,6 @@ namespace Repository
             };
 
             return Convert.ToInt32(db.GetValue("spGetSupplierEnabled", parms));
-        }
-
-
-        private Enabled PopulateEnabledObj(int asdf)
-        {
-            return new Enabled
-            {
-                Enable = Convert.ToInt32(asdf),
-            };
         }
 
         public List<Supplier> GetSuppliers()
@@ -62,8 +39,6 @@ namespace Repository
             {
                 info.Add(PopulateSupplierObj(row));
             }
-
-            //info.RemoveAt(0);
 
             return info;
         }
@@ -81,7 +56,6 @@ namespace Repository
             };
         }
         #endregion
-
         #region Client
         public int GetClientEnabled(int ClientID)
         {
@@ -93,7 +67,6 @@ namespace Repository
             return Convert.ToInt32(db.GetValue("spGetClientEnabled", parms));
         }
 
-
         public List<Client> GetClients()
         {
             List<Client> info = new List<Client>();
@@ -104,8 +77,6 @@ namespace Repository
             {
                 info.Add(PopulateClientObj(row));
             }
-
-            //info.RemoveAt(0);
 
             return info;
         }
@@ -135,8 +106,6 @@ namespace Repository
             {
                 info.Add(PopulateProductObj(row));
             }
-
-            //info.RemoveAt(0);
 
             return info;
         }
@@ -172,8 +141,6 @@ namespace Repository
                 info.Add(PopulateMeasurementTypeObj(row));
             }
 
-            //info.RemoveAt(0);
-
             return info;
         }
 
@@ -183,7 +150,6 @@ namespace Repository
             {
                 MeasurementTypeID = Convert.ToInt32(row["MeasurementTypeID"]),
                 TypeName = row["MeasurementType"].ToString()
-                //TypeName = row["MeasurementTypeID"].ToString() + " - " + row["MeasurementType"].ToString()
             };
         }
 
@@ -201,8 +167,6 @@ namespace Repository
                 info.Add(PopulateProductCategoryObj(row));
             }
 
-            //info.RemoveAt(0);
-
             return info;
         }
 
@@ -212,7 +176,6 @@ namespace Repository
             {
                 ProductCategoryID = Convert.ToInt32(row["ProductCategoryID"]),
                 CategoryName = row["ProductCategory"].ToString()
-                //CategoryName = row["ProductCategoryID"].ToString() + " - " + row["ProductCategory"].ToString()
             };
         }
 
