@@ -42,6 +42,11 @@ namespace Service
             return repo.AddRecipeIngredient(info);
         }
 
+        public bool DeleteIngredient(int ingredientID)
+        {
+            return repo.DeleteIngredient(ingredientID);
+        }
+
         public List<UnitType> GetUnitTypes()
         {
             return repo.GetUnitTypes();

@@ -129,5 +129,25 @@ namespace WebFrontEnd.Controllers
             }
             return RedirectToAction("RecipeDetails", new { recipeID = newIngredient.RecipeID });
         }
+
+        public ActionResult DeleteIngredient(int recipeID, int ingredientID)
+        {
+            if (Session["Username"] == null)
+                return RedirectToAction("NoPermission", "Login");
+
+            service.DeleteIngredient(ingredientID);
+
+            ViewBag.Products = setupService.GetProducts();
+            ViewBag.UnitTypes = service.GetUnitTypes();
+            ViewBag.RecipeID = recipeID;
+            Recipe info = service.GetRecipe(recipeID);
+            ViewBag.RecipeName = info.RecipeName;
+            ViewBag.BaseQuantity = info.BaseQuantity;
+
+            var existingIngredients = service.GetRecipeIngredients(recipeID);
+            var newIngredient = new RecipeIngredient { RecipeID = recipeID };
+
+            return View("RecipeDetails", Tuple.Create(existingIngredients, newIngredient));
+        }
     }
 }

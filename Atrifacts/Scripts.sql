@@ -87,3 +87,15 @@ BEGIN
 	END CATCH	
 END
 GO
+CREATE PROCEDURE spDeleteIngredient
+	@IngredientID INT
+AS
+BEGIN
+	BEGIN TRY
+		DELETE FROM RecipeIngredients WHERE RecipeIngredientID = @IngredientID;
+	END TRY
+	BEGIN CATCH
+		THROW;
+	END CATCH	
+END
+GO
