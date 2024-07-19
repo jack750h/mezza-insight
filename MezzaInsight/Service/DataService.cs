@@ -3,6 +3,7 @@ using Repository;
 using System;
 using System.Collections.Generic;
 using System.Data;
+using System.Globalization;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -37,6 +38,13 @@ namespace Service
         public bool InsertPalletLocation(PalletLocation info)
         {
             return repo.InsertPalletLocation(info);
+        }
+
+        public bool InsertBatchTracking(BatchTracking info)
+        {
+            if (DateTime.TryParseExact(info.StartDateTime, "yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture, DateTimeStyles.None, out DateTime start))
+                return repo.InsertBatchTracking(info, start);
+            return false;
         }
     }
 }

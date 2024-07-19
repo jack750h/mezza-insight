@@ -74,6 +74,20 @@ namespace Repository
             return db.SendData("spInsertAPIPalletLocation", parms) > 0;
         }
 
+        public bool InsertBatchTracking(BatchTracking info, DateTime start)
+        {
+            List<ParmStruct> parms = new List<ParmStruct>()
+            {
+                new ParmStruct("@BatchNumber", SqlDbType.VarChar, 50, info.BatchNumber, ParameterDirection.Input),
+                new ParmStruct("@ProductID", SqlDbType.Int, 0, info.ProductID, ParameterDirection.Input),
+                new ParmStruct("@FinishedScanning", SqlDbType.Bit, 0, info.FinishedScanning, ParameterDirection.Input),
+                new ParmStruct("@FinishedProduction", SqlDbType.Bit, 0, info.FinishedPackaging, ParameterDirection.Input),
+                new ParmStruct("@StartDateTime", SqlDbType.DateTime, 0, start, ParameterDirection.Input)
+            };
+
+            return db.SendData("spUpsertBatchTracking", parms) > 0;
+        }
+
         private static Pallet PopulatePalletObj(DataRow row)
         {
             return new Pallet
@@ -113,7 +127,8 @@ namespace Repository
                 RecipeIngredientID = Convert.ToInt32(row["RecipeIngredientID"]),
                 RecipeID = Convert.ToInt32(row["RecipeID"]),
                 ProductID = Convert.ToInt32(row["ProductID"]),
-                Quantity = Convert.ToInt32(row["Quantity"]),
+                ProductName = row["ProductName"].ToString(),
+                Quantity = Convert.ToDecimal(row["Quantity"]),
                 UnitID = Convert.ToInt32(row["UnitID"])
             };
         }

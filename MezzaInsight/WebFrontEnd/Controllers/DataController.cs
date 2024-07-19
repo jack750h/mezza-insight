@@ -50,5 +50,21 @@ namespace WebFrontEnd.Controllers
                 return InternalServerError(ex);
             }
         }
+
+        [Route("insertBatchTracking")]
+        [HttpPost]
+        public IHttpActionResult InsertBatchTracking([FromBody] BatchTracking info)
+        {
+            try
+            {
+                service.InsertBatchTracking(info);
+
+                return Ok();
+            }
+            catch (Exception ex)
+            {
+                return InternalServerError(ex);
+            }
+        }
     }
 }

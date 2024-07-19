@@ -43,6 +43,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Entities\AccessLevel.cs" />
+    <Compile Include="Entities\BatchTracking.cs" />
     <Compile Include="Entities\Category.cs" />
     <Compile Include="Entities\Device.cs" />
     <Compile Include="Entities\Pallet.cs" />

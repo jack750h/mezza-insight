@@ -32,7 +32,7 @@ namespace Model
         [Display(Name = "Product")]
         public string ProductName { get; set; }
         [Display(Name = "Quantity")]
-        public int Quantity { get; set; }
+        public decimal Quantity { get; set; }
         [Display(Name = "Unit ID")]
         public int UnitID { get; set; }
         [Display(Name = "Unit")]

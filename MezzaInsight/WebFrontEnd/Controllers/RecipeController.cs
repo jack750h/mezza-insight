@@ -83,13 +83,14 @@ namespace WebFrontEnd.Controllers
         {
             var newIngredient = new RecipeIngredient();
 
-            int recipeId, productId, unitId, quantity;
+            int recipeId, productId, unitId;
+            decimal quantity;
 
             if (!int.TryParse(Request.Form["Item2.RecipeID"], out recipeId))
                 recipeId = 0;
             if (!int.TryParse(Request.Form["Item2.ProductID"], out productId))
                 productId = 0;
-            if (!int.TryParse(Request.Form["Item2.Quantity"], out quantity))
+            if (!decimal.TryParse(Request.Form["Item2.Quantity"], out quantity))
                 quantity = 0;
             if (!int.TryParse(Request.Form["Item2.UnitID"], out unitId))
                 unitId = 0;
@@ -117,7 +118,7 @@ namespace WebFrontEnd.Controllers
                 ViewBag.Msg = "Product is required!";
                 return View("RecipeDetails", Tuple.Create(existingIngredients, newIngredient));
             }
-            if (newIngredient.Quantity <= 0)
+            if (newIngredient.Quantity <= 0.0m)
             {
                 ViewBag.Msg = "Quantity is required and must be a positive number!";
                 return View("RecipeDetails", Tuple.Create(existingIngredients, newIngredient));

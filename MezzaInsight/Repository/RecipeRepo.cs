@@ -95,7 +95,7 @@ namespace Repository
             {
                 new ParmStruct("@RecipeID", SqlDbType.Int, 0, info.RecipeID, ParameterDirection.Input),
                 new ParmStruct("@ProductID", SqlDbType.Int, 0, info.ProductID, ParameterDirection.Input),
-                new ParmStruct("@Quantity", SqlDbType.Int, 0, info.Quantity, ParameterDirection.Input),
+                new ParmStruct("@Quantity", SqlDbType.Decimal, 0, info.Quantity, ParameterDirection.Input),
                 new ParmStruct("@UnitID", SqlDbType.Int, 0, info.UnitID, ParameterDirection.Input),
             };
 
@@ -121,7 +121,7 @@ namespace Repository
                 RecipeName = row["ProductName"].ToString(),
                 ProductID = Convert.ToInt32(row["ProductID"]),
                 ProductName = row["ProductName"].ToString(),
-                Quantity = Convert.ToInt32(row["Quantity"]),
+                Quantity = Convert.ToDecimal(row["Quantity"]),
                 UnitID = Convert.ToInt32(row["UnitID"]),
                 Unit = row["Unit"].ToString()
             };
