@@ -12,9 +12,9 @@
 
     <div class="form-horizontal">
         <div class="form-group">
-            @Html.LabelFor(model => model.RecipeName, htmlAttributes: new { @class = "control-label col" })
+            @Html.LabelFor(model => model.ProductName, htmlAttributes: new { @class = "control-label col" })
             <div class="col">
-                @Html.EditorFor(model => model.RecipeName, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.DropDownListFor(m => m.ProductID, new SelectList(ViewBag.FinishedProducts, "ProductID", "ProductName"), "Select Product", new { @class = "form-control" })
             </div>
         </div>
 

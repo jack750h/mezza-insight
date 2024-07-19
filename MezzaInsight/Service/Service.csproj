@@ -43,6 +43,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="DataService.cs" />
+    <Compile Include="InventoryService.cs" />
     <Compile Include="LoginService.cs" />
     <Compile Include="LookupsService.cs" />
     <Compile Include="ProductionService.cs" />

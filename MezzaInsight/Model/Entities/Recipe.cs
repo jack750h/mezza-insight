@@ -11,8 +11,10 @@ namespace Model
     {
         [Display(Name = "Recipe ID")]
         public int RecipeID { get; set; }
-        [Display(Name = "Recipe")]
-        public string RecipeName { get; set; }
+        [Display(Name = "Product ID")]
+        public int ProductID { get; set; }
+        [Display(Name = "Product")]
+        public string ProductName { get; set; }
         [Display(Name = "Base Quantity")]
         public int BaseQuantity { get; set; }
     }

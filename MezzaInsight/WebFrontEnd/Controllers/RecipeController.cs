@@ -12,6 +12,7 @@ namespace WebFrontEnd.Controllers
     {
         public readonly RecipeService service = new RecipeService();
         public readonly SetupService setupService = new SetupService();
+        public readonly LookupsService lookupService = new LookupsService();
 
         public ActionResult Index()
         {
@@ -26,6 +27,8 @@ namespace WebFrontEnd.Controllers
             if (Session["Username"] == null)
                 return RedirectToAction("NoPermission", "Login");
 
+            ViewBag.FinishedProducts = lookupService.GetFinishedProducts();
+
             return View(new Recipe());
         }
 
@@ -35,9 +38,11 @@ namespace WebFrontEnd.Controllers
             if (Session["Username"] == null)
                 return RedirectToAction("NoPermission", "Login");
 
-            if (string.IsNullOrEmpty(info.RecipeName) || string.IsNullOrWhiteSpace(info.RecipeName) || info.RecipeName.Length > 200)
+            ViewBag.FinishedProducts = lookupService.GetFinishedProducts();
+
+            if (info.ProductID <= 0)
             {
-                ViewBag.Msg = "Recipe Name is required and cannot be more than 200 characters.";
+                ViewBag.Msg = "You must select a Product!";
                 return View(info);
             }
             if (info.BaseQuantity <= 0)
@@ -63,7 +68,7 @@ namespace WebFrontEnd.Controllers
             ViewBag.UnitTypes = service.GetUnitTypes();
             ViewBag.RecipeID = recipeID;
             Recipe info = service.GetRecipe(recipeID);
-            ViewBag.RecipeName = info.RecipeName;
+            ViewBag.RecipeName = info.ProductName;
             ViewBag.BaseQuantity = info.BaseQuantity;
 
             var existingIngredients = service.GetRecipeIngredients(recipeID);
@@ -98,7 +103,7 @@ namespace WebFrontEnd.Controllers
             ViewBag.UnitTypes = service.GetUnitTypes();
             ViewBag.RecipeID = newIngredient.RecipeID;
             Recipe info = service.GetRecipe(newIngredient.RecipeID);
-            ViewBag.RecipeName = info?.RecipeName ?? "Unknown Recipe";
+            ViewBag.RecipeName = info?.ProductName ?? "Unknown Recipe";
             ViewBag.BaseQuantity = info?.BaseQuantity ?? 0;
             var existingIngredients = service.GetRecipeIngredients(newIngredient.RecipeID);
 
@@ -141,7 +146,7 @@ namespace WebFrontEnd.Controllers
             ViewBag.UnitTypes = service.GetUnitTypes();
             ViewBag.RecipeID = recipeID;
             Recipe info = service.GetRecipe(recipeID);
-            ViewBag.RecipeName = info.RecipeName;
+            ViewBag.RecipeName = info.ProductName;
             ViewBag.BaseQuantity = info.BaseQuantity;
 
             var existingIngredients = service.GetRecipeIngredients(recipeID);

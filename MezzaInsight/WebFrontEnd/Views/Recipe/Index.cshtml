@@ -19,7 +19,7 @@
     <table class="table table-light table-striped">
         <tr>
             <th>
-                @Html.DisplayNameFor(model => model.RecipeName)
+                @Html.DisplayNameFor(model => model.ProductName)
             </th>
             <th></th>
         </tr>
@@ -28,7 +28,7 @@
         {
             <tr>
                 <td>
-                    @Html.DisplayFor(modelItem => item.RecipeName)
+                    @Html.DisplayFor(modelItem => item.ProductName)
                 </td>
                 <td>
                     @Html.ActionLink("Details", "RecipeDetails", "Recipe", new { recipeID = item.RecipeID }, new { @class = "btn btn-primary" })

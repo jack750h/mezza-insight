@@ -50,7 +50,7 @@ namespace Repository
         {
             List<ParmStruct> parms = new List<ParmStruct>()
             {
-                new ParmStruct("@RecipeName", SqlDbType.VarChar, 200, info.RecipeName, ParameterDirection.Input),
+                new ParmStruct("@ProductID", SqlDbType.Int, 0, info.ProductID, ParameterDirection.Input),
                 new ParmStruct("@BaseQuantity", SqlDbType.Int, 0, info.BaseQuantity, ParameterDirection.Input)
             };
 
@@ -62,7 +62,8 @@ namespace Repository
             return new Recipe
             {
                 RecipeID = Convert.ToInt32(row["RecipeID"]),
-                RecipeName = row["RecipeName"].ToString(),
+                ProductID = Convert.ToInt32(row["ProductID"]),
+                ProductName = row["ProductName"].ToString(),
                 BaseQuantity = Convert.ToInt32(row["BaseQuantity"])
             };
         }
@@ -117,7 +118,7 @@ namespace Repository
             {
                 RecipeIngredientID = Convert.ToInt32(row["RecipeIngredientID"]),
                 RecipeID = Convert.ToInt32(row["RecipeID"]),
-                RecipeName = row["RecipeName"].ToString(),
+                RecipeName = row["ProductName"].ToString(),
                 ProductID = Convert.ToInt32(row["ProductID"]),
                 ProductName = row["ProductName"].ToString(),
                 Quantity = Convert.ToInt32(row["Quantity"]),

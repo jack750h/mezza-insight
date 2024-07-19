@@ -12,5 +12,43 @@ namespace WebFrontEnd.Controllers
     [RoutePrefix("api")]
     public class DataController : ApiController
     {
+        private readonly DataService service = new DataService();
+
+        [Route("getRecipes")]
+        [HttpGet]
+        public IHttpActionResult GetRecipes()
+        {
+            return Ok(service.GetRecipes());
+        }
+
+        [Route("getRecipeIngredients")]
+        [HttpGet]
+        public IHttpActionResult GetRecipeIngredients()
+        {
+            return Ok(service.GetRecipeIngredients());
+        }
+
+        [Route("getPallets")]
+        [HttpGet]
+        public IHttpActionResult GetPallets()
+        {
+            return Ok(service.GetPallets());
+        }
+
+        [Route("insertPalletLocation")]
+        [HttpPost]
+        public IHttpActionResult InsertPalletLocation([FromBody] PalletLocation info)
+        {
+            try
+            {
+                service.InsertPalletLocation(info);
+
+                return Ok();
+            }
+            catch (Exception ex)
+            {
+                return InternalServerError(ex);
+            }
+        }
     }
 }

@@ -99,3 +99,26 @@ BEGIN
 	END CATCH	
 END
 GO
+CREATE PROCEDURE spGetInventory
+AS
+BEGIN
+	BEGIN TRY
+		SELECT
+			PalletLocation.PalletLocationID,
+			PalletLocation.PalletNumber,
+			PalletLocation.LocationID,
+			InventoryLocation.LocationDescription,
+			PalletLocation.ScanDateTime,
+			PalletLocation.DeleteFlag,
+			PalletLocation.DeleteReason
+		FROM 
+			PalletLocation
+			INNER JOIN InventoryLocation ON PalletLocation.LocationID = InventoryLocation.LocationID
+		ORDER BY
+			PalletLocation.ScanDateTime DESC;
+	END TRY
+	BEGIN CATCH
+		THROW;
+	END CATCH	
+END
+GO
