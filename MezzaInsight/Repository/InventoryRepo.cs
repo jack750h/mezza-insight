@@ -39,7 +39,7 @@ namespace Repository
                 PalletLocationID = Convert.ToInt32(row["PalletLocationID"]),
                 PalletNumber = row["PalletNumber"].ToString(),
                 LocationID = Convert.ToInt32(row["LocationID"]),
-                LocationName = row["LocationDescription"].ToString(),
+                LocationName = Convert.ToInt32(row["LocationID"]).ToString() + " - " + row["LocationDescription"].ToString(),
                 ScanDateTime = row["ScanDateTime"].ToString(),
                 DeleteFlag = Convert.ToBoolean(row["DeleteFlag"]),
                 DeleteReason = row["DeleteReason"].ToString()
