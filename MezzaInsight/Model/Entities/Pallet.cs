@@ -33,6 +33,8 @@ namespace Model
 
         public decimal NetWeight { get; set; }
 
+        public string Unit { get; set; }
+
         public int PalletStatus { get; set; }
 
         public string PalletStatusName { get; set; }

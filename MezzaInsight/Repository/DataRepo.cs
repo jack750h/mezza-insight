@@ -101,6 +101,7 @@ namespace Repository
                 UnitQuantity = Convert.ToInt32(row["UnitQuantity"]),
                 GrossWeight = Convert.ToDecimal(row["GrossWeight"]),
                 TareWeight = Convert.ToDecimal(row["TareWeight"]),
+                Unit = row["Unit"].ToString(),
                 NetWeight = Convert.ToDecimal(row["NetWeight"]),
                 PalletStatus = Convert.ToInt32(row["PalletStatus"]),
                 RecordDateTime = Convert.ToDateTime(row["RecordDateTime"]),

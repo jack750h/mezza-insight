@@ -36,5 +36,11 @@ namespace Model
 
         [Display(Name = "Tare (lbs)")]
         public decimal Tare { get; set; }
+
+        [Display(Name = "Minimum Weight (lbs)")]
+        public decimal ProdMinWgt { get; set; }
+
+        [Display(Name = "Maximum Weight (lbs)")]
+        public decimal ProdMaxWgt { get; set; }
     }
 }

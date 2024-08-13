@@ -193,7 +193,9 @@ namespace Repository
                 new ParmStruct("ProductName", SqlDbType.VarChar, 50, info.ProductName, ParameterDirection.Input),
                 new ParmStruct("MeasurementType", SqlDbType.Int, 0, info.MeasurementType, ParameterDirection.Input),
                 new ParmStruct("@BBD", SqlDbType.Int, 0, Convert.ToInt32(info.BBD), ParameterDirection.Input),
-                new ParmStruct("@Tare", SqlDbType.Decimal, 0, Convert.ToDecimal(info.Tare), ParameterDirection.Input)
+                new ParmStruct("@Tare", SqlDbType.Decimal, 0, Convert.ToDecimal(info.Tare), ParameterDirection.Input),
+                new ParmStruct("@ProdMinWgt", SqlDbType.Decimal, 0, Convert.ToDecimal(info.ProdMinWgt), ParameterDirection.Input),
+                new ParmStruct("@ProdMaxWgt", SqlDbType.Decimal, 0, Convert.ToDecimal(info.ProdMaxWgt), ParameterDirection.Input)
             };
 
             return db.SendData("spCreateProduct", parms) > 0;
@@ -210,7 +212,9 @@ namespace Repository
                 new ParmStruct("MeasurementType", SqlDbType.Int, 0, info.MeasurementType, ParameterDirection.Input),
                 new ParmStruct("@Enabled", SqlDbType.Int, 0, Convert.ToInt32(info.Enabled), ParameterDirection.Input),
                 new ParmStruct("@BBD", SqlDbType.Int, 0, Convert.ToInt32(info.BBD), ParameterDirection.Input),
-                new ParmStruct("@Tare", SqlDbType.Decimal, 0, Convert.ToDecimal(info.Tare), ParameterDirection.Input)
+                new ParmStruct("@Tare", SqlDbType.Decimal, 0, Convert.ToDecimal(info.Tare), ParameterDirection.Input),
+                new ParmStruct("@ProdMinWgt", SqlDbType.Decimal, 0, Convert.ToDecimal(info.ProdMinWgt), ParameterDirection.Input),
+                new ParmStruct("@ProdMaxWgt", SqlDbType.Decimal, 0, Convert.ToDecimal(info.ProdMaxWgt), ParameterDirection.Input)
             };
 
             return db.SendData("spEditProduct", parms) > 0;
@@ -229,7 +233,9 @@ namespace Repository
                 TypeName = row["TypeName"].ToString(),
                 Enabled = Convert.ToBoolean(row["Enabled"]),
                 BBD = Convert.ToInt32(row["BBD"]),
-                Tare = Convert.ToDecimal(row["Tare"])
+                Tare = Convert.ToDecimal(row["Tare"]),
+                ProdMinWgt = Convert.ToDecimal(row["ProdMinWgt"]),
+                ProdMaxWgt = Convert.ToDecimal(row["ProdMaxWgt"])
             };
         }
         #endregion

@@ -46,6 +46,7 @@
     <Compile Include="Entities\BatchTracking.cs" />
     <Compile Include="Entities\Category.cs" />
     <Compile Include="Entities\Device.cs" />
+    <Compile Include="Entities\InventoryLocation.cs" />
     <Compile Include="Entities\Pallet.cs" />
     <Compile Include="Entities\Production.cs" />
     <Compile Include="Entities\ProductCategory.cs" />

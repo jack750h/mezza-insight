@@ -261,6 +261,9 @@
     <Content Include="Views\Recipe\Index.cshtml" />
     <Content Include="Views\Recipe\RecipeDetails.cshtml" />
     <Content Include="Views\Inventory\ManageInventory.cshtml" />
+    <Content Include="Views\Inventory\ManageInventoryLocations.cshtml" />
+    <Content Include="Views\Inventory\AddInventoryLocation.cshtml" />
+    <Content Include="Views\Inventory\EditInventoryLocation.cshtml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
