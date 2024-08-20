@@ -35,6 +35,16 @@ namespace Service
             return repo.GetPallets();
         }
 
+        public List<PalletLocation> GetPalletLocations()
+        {
+            return repo.GetPalletLocations();
+        }
+
+        public bool InsertConsumption(Consumption info)
+        {
+            return repo.InsertConsumption(info);
+        }
+
         public bool InsertPalletLocation(PalletLocation info)
         {
             return repo.InsertPalletLocation(info);

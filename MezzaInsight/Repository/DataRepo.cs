@@ -59,6 +59,35 @@ namespace Repository
             return info;
         }
 
+        public List<PalletLocation> GetPalletLocations()
+        {
+            List<PalletLocation> info = new List<PalletLocation>();
+
+            DataTable dt = db.GetData("spGetAPIPalletLocations");
+
+            foreach (DataRow row in dt.Rows)
+            {
+                info.Add(PopulatePalletLocationObj(row));
+            }
+
+            return info;
+        }
+
+        public bool InsertConsumption(Consumption info)
+        {
+            List<ParmStruct> parms = new List<ParmStruct>()
+            {
+                new ParmStruct("@BatchNumber", SqlDbType.VarChar, 50, info.BatchNumber, ParameterDirection.Input),
+                new ParmStruct("@ProductID", SqlDbType.Int, 0, info.ProductID, ParameterDirection.Input),
+                new ParmStruct("@PalletNumber", SqlDbType.VarChar, 50, info.PalletNumber, ParameterDirection.Input),
+                new ParmStruct("@UnitQuantity", SqlDbType.Decimal, 0, info.UnitQuantity, ParameterDirection.Input),
+                new ParmStruct("@Unit", SqlDbType.Int, 0, info.Unit, ParameterDirection.Input),
+                new ParmStruct("@DateTime", SqlDbType.VarChar, 0, info.DateTime, ParameterDirection.Input)
+            };
+
+            return db.SendData("spInsertAPIConsumption", parms) > 0;
+        }
+
         public bool InsertPalletLocation(PalletLocation info)
         {
             List<ParmStruct> parms = new List<ParmStruct>()
@@ -107,6 +136,16 @@ namespace Repository
                 RecordDateTime = Convert.ToDateTime(row["RecordDateTime"]),
                 InsertDateTime = Convert.ToDateTime(row["InsertDateTime"]),
                 DeviceID = Convert.ToInt32(row["DeviceID"])
+            };
+        }
+
+        private static PalletLocation PopulatePalletLocationObj(DataRow row)
+        {
+            return new PalletLocation
+            {
+                PalletNumber = row["PalletNumber"].ToString(),
+                LocationID = Convert.ToInt32(row["LocationID"]),
+                ScanDateTime = row["ScanDateTime"].ToString()
             };
         }
 

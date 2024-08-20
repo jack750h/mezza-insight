@@ -35,6 +35,29 @@ namespace WebFrontEnd.Controllers
             return Ok(service.GetPallets());
         }
 
+        [Route("getPalletLocations")]
+        [HttpGet]
+        public IHttpActionResult GetPalletLocations()
+        {
+            return Ok(service.GetPalletLocations());
+        }
+
+        [Route("insertConsumption")]
+        [HttpPost]
+        public IHttpActionResult InsertConsumption([FromBody] Consumption info)
+        {
+            try
+            {
+                service.InsertConsumption(info);
+
+                return Ok();
+            }
+            catch (Exception ex)
+            {
+                return InternalServerError(ex);
+            }
+        }
+
         [Route("insertPalletLocation")]
         [HttpPost]
         public IHttpActionResult InsertPalletLocation([FromBody] PalletLocation info)

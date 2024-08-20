@@ -45,6 +45,7 @@
     <Compile Include="Entities\AccessLevel.cs" />
     <Compile Include="Entities\BatchTracking.cs" />
     <Compile Include="Entities\Category.cs" />
+    <Compile Include="Entities\Consumption.cs" />
     <Compile Include="Entities\Device.cs" />
     <Compile Include="Entities\InventoryLocation.cs" />
     <Compile Include="Entities\Pallet.cs" />
