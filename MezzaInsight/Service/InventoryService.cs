@@ -19,6 +19,11 @@ namespace Service
             repo = new InventoryRepo();
         }
 
+        public string GetInventoryLocationName(int locationID)
+        {
+            return repo.GetInventoryLocationName(locationID);
+        }
+
         public List<PalletLocation> GetInventory()
         {
             return repo.GetInventory();

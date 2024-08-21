@@ -25,6 +25,7 @@
                 @Html.DisplayNameFor(model => model.LocationDescription)
             </th>
             <th></th>
+            <th></th>
         </tr>
 
         @foreach (var item in Model)
@@ -35,6 +36,9 @@
                 </td>
                 <td>
                     @Html.DisplayFor(modelItem => item.LocationDescription)
+                </td>
+                <td>
+                    @Html.ActionLink("Barcode", "BarcodeInventoryLocation", new { locationID = item.LocationID }, new { @class="btn btn-info" })
                 </td>
                 <td>
                     @Html.ActionLink("Edit", "EditInventoryLocation", new { locationID = item.LocationID }, new { @class="btn btn-warning" })

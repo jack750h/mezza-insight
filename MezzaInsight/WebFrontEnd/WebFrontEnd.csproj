@@ -264,6 +264,7 @@
     <Content Include="Views\Inventory\ManageInventoryLocations.cshtml" />
     <Content Include="Views\Inventory\AddInventoryLocation.cshtml" />
     <Content Include="Views\Inventory\EditInventoryLocation.cshtml" />
+    <Content Include="Views\Inventory\BarcodeInventoryLocation.cshtml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>

@@ -20,6 +20,16 @@ namespace Repository
             db = new DataAccess();
         }
 
+        public string GetInventoryLocationName(int locationID)
+        {
+            List<ParmStruct> parms = new List<ParmStruct>
+            {
+                new ParmStruct("@LocationID", SqlDbType.Int, 0, locationID, ParameterDirection.Input)
+            };
+
+            return Convert.ToString(db.GetValue("spGetInventoryLocationName", parms));
+        }
+
         public List<PalletLocation> GetInventory()
         {
             List<PalletLocation> info = new List<PalletLocation>();

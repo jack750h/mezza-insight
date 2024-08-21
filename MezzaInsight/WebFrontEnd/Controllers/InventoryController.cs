@@ -28,6 +28,17 @@ namespace WebFrontEnd.Controllers
             return View(service.GetInventoryLocations());
         }
 
+        public ActionResult BarcodeInventoryLocation(int locationID)
+        {
+            if (Session["Username"] == null)
+                return RedirectToAction("NoPermission", "Login");
+
+            ViewBag.Barcode = locationID;
+            ViewBag.BarcodeText = service.GetInventoryLocationName(locationID);
+
+            return View();
+        }
+
         public ActionResult AddInventoryLocation()
         {
             if (Session["Username"] == null)
