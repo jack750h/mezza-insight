@@ -3,6 +3,7 @@ using Repository;
 using System;
 using System.Collections.Generic;
 using System.Data;
+using System.Data.SqlClient;
 using System.Globalization;
 using System.Linq;
 using System.Text;
@@ -20,9 +21,15 @@ namespace Service
             repo = new DataRepo();
         }
 
+        #region Gets
         public List<Recipe> GetRecipes()
         {
             return repo.GetRecipes();
+        }
+
+        public List<Client> GetClients()
+        {
+            return repo.GetClients();
         }
 
         public List<RecipeIngredient> GetRecipeIngredients()
@@ -39,22 +46,55 @@ namespace Service
         {
             return repo.GetPalletLocations();
         }
+        #endregion
 
-        public bool InsertConsumption(Consumption info)
+        #region Posts
+        public int InitializeUpload(int recordCount, string deviceId)
+        {
+            return repo.InitializeUpload(recordCount, deviceId);
+        }
+
+        public InsertResult InsertConsumption(Consumption info)
         {
             return repo.InsertConsumption(info);
         }
 
-        public bool InsertPalletLocation(PalletLocation info)
+        public InsertResult InsertPalletLocation(PalletLocation info)
         {
             return repo.InsertPalletLocation(info);
         }
 
-        public bool InsertBatchTracking(BatchTracking info)
+        public InsertResult InsertBatchTracking(BatchTracking info)
         {
             if (DateTime.TryParseExact(info.StartDateTime, "yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture, DateTimeStyles.None, out DateTime start))
                 return repo.InsertBatchTracking(info, start);
-            return false;
+            return InsertResult.OtherFailure;
         }
+
+        public InsertResult InsertOrderHeader(OrderHeader info)
+        {
+            return repo.InsertOrderHeader(info);
+        }
+
+        public InsertResult InsertOrderItem(OrderItem info)
+        {
+            return repo.InsertOrderItem(info);
+        }
+
+        public bool ValidateUpload(int uploadID, int uploadedCount)
+        {
+            return repo.ValidateUpload(uploadID, uploadedCount);
+        }
+
+        public void MarkUploadComplete(int uploadID)
+        {
+            repo.MarkUploadComplete(uploadID);
+        }
+
+        public void MarkUploadIncomplete(int uploadID)
+        {
+            repo.MarkUploadIncomplete(uploadID);
+        }
+        #endregion
     }
 }

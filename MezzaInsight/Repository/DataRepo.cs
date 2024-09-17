@@ -3,6 +3,8 @@ using Model;
 using System;
 using System.Collections.Generic;
 using System.Data;
+using System.Data.SqlClient;
+using System.Linq;
 using Types;
 
 namespace Repository
@@ -16,7 +18,7 @@ namespace Repository
             db = new DataAccess();
         }
 
-
+        #region Gets
         public List<Recipe> GetRecipes()
         {
             List<Recipe> info = new List<Recipe>();
@@ -26,6 +28,20 @@ namespace Repository
             foreach (DataRow row in dt.Rows)
             {
                 info.Add(PopulateRecipeObj(row));
+            }
+
+            return info;
+        }
+
+        public List<Client> GetClients()
+        {
+            List<Client> info = new List<Client>();
+
+            DataTable dt = db.GetData("spGetAPIClients");
+
+            foreach (DataRow row in dt.Rows)
+            {
+                info.Add(PopulateClientObj(row));
             }
 
             return info;
@@ -72,8 +88,24 @@ namespace Repository
 
             return info;
         }
+        #endregion
 
-        public bool InsertConsumption(Consumption info)
+        #region Posts
+        public int InitializeUpload(int recordCount, string deviceId)
+        {
+            List<ParmStruct> parms = new List<ParmStruct>()
+            {
+                new ParmStruct("@RecordCount", SqlDbType.Int, 0, recordCount, ParameterDirection.Input),
+                new ParmStruct("@DeviceID", SqlDbType.VarChar, 0, deviceId, ParameterDirection.Input),
+                new ParmStruct("@UploadID", SqlDbType.Int, 0, 0, ParameterDirection.Output)
+            };
+
+            db.SendData("spInitializeUpload", parms);
+
+            return (int)parms.Where(x => x.Name == "@UploadID").FirstOrDefault().Value;
+        }
+
+        public InsertResult InsertConsumption(Consumption info)
         {
             List<ParmStruct> parms = new List<ParmStruct>()
             {
@@ -85,10 +117,21 @@ namespace Repository
                 new ParmStruct("@DateTime", SqlDbType.VarChar, 0, info.DateTime, ParameterDirection.Input)
             };
 
-            return db.SendData("spInsertAPIConsumption", parms) > 0;
+            try
+            {
+                int rowsAffected = db.SendData("spInsertAPIConsumption", parms);
+                return rowsAffected > 0 ? InsertResult.Success : InsertResult.OtherFailure;
+            }
+            catch (SqlException ex)
+            {
+                if (ex.Number == 2627 || ex.Number == 2601) // Unique constraint violation
+                    return InsertResult.AlreadyExists;
+                else
+                    return InsertResult.OtherFailure;
+            }
         }
 
-        public bool InsertPalletLocation(PalletLocation info)
+        public InsertResult InsertPalletLocation(PalletLocation info)
         {
             List<ParmStruct> parms = new List<ParmStruct>()
             {
@@ -100,10 +143,21 @@ namespace Repository
                 new ParmStruct("@DeleteReason", SqlDbType.VarChar, 200, info.DeleteReason, ParameterDirection.Input)
             };
 
-            return db.SendData("spInsertAPIPalletLocation", parms) > 0;
+            try
+            {
+                int rowsAffected = db.SendData("spInsertAPIPalletLocation", parms);
+                return rowsAffected > 0 ? InsertResult.Success : InsertResult.OtherFailure;
+            }
+            catch (SqlException ex)
+            {
+                if (ex.Number == 2627 || ex.Number == 2601) // Unique constraint violation
+                    return InsertResult.AlreadyExists;
+                else
+                    return InsertResult.OtherFailure;
+            }
         }
 
-        public bool InsertBatchTracking(BatchTracking info, DateTime start)
+        public InsertResult InsertBatchTracking(BatchTracking info, DateTime start)
         {
             List<ParmStruct> parms = new List<ParmStruct>()
             {
@@ -114,9 +168,102 @@ namespace Repository
                 new ParmStruct("@StartDateTime", SqlDbType.DateTime, 0, start, ParameterDirection.Input)
             };
 
-            return db.SendData("spUpsertBatchTracking", parms) > 0;
+            try
+            {
+                int rowsAffected = db.SendData("spUpsertBatchTracking", parms);
+                return rowsAffected > 0 ? InsertResult.Success : InsertResult.OtherFailure;
+            }
+            catch (SqlException ex)
+            {
+                if (ex.Number == 2627 || ex.Number == 2601) // Unique constraint violation
+                    return InsertResult.AlreadyExists;
+                else
+                    return InsertResult.OtherFailure;
+            }
         }
 
+        public InsertResult InsertOrderHeader(OrderHeader info)
+        {
+            List<ParmStruct> parms = new List<ParmStruct>()
+            {
+                new ParmStruct("@OrderID", SqlDbType.Int, 0, info.OrderID, ParameterDirection.Input),
+                new ParmStruct("@ClientID", SqlDbType.Int, 0, info.ClientID, ParameterDirection.Input),
+                new ParmStruct("@TrailerNumber", SqlDbType.VarChar, 50, info.TrailerNumber, ParameterDirection.Input),
+                new ParmStruct("@RecDateTime", SqlDbType.VarChar, 100, info.RecDateTime, ParameterDirection.Input)
+            };
+
+            try
+            {
+                int rowsAffected = db.SendData("spInsertAPIOrderHeader", parms);
+                return rowsAffected > 0 ? InsertResult.Success : InsertResult.OtherFailure;
+            }
+            catch (SqlException ex)
+            {
+                if (ex.Number == 2627 || ex.Number == 2601) // Unique constraint violation
+                    return InsertResult.AlreadyExists;
+                else
+                    return InsertResult.OtherFailure;
+            }
+        }
+
+        public InsertResult InsertOrderItem(OrderItem info)
+        {
+            List<ParmStruct> parms = new List<ParmStruct>()
+            {
+                new ParmStruct("@OrderItemID", SqlDbType.Int, 0, info.OrderItemID, ParameterDirection.Input),
+                new ParmStruct("@OrderID", SqlDbType.Int, 0, info.OrderID, ParameterDirection.Input),
+                new ParmStruct("@PalletNumber", SqlDbType.VarChar, 50, info.PalletNumber, ParameterDirection.Input),
+                new ParmStruct("@RecDateTime", SqlDbType.VarChar, 100, info.RecDateTime, ParameterDirection.Input)
+            };
+
+            try
+            {
+                int rowsAffected = db.SendData("spInsertAPIOrderItem", parms);
+                return rowsAffected > 0 ? InsertResult.Success : InsertResult.OtherFailure;
+            }
+            catch (SqlException ex)
+            {
+                if (ex.Number == 2627 || ex.Number == 2601) // Unique constraint violation
+                    return InsertResult.AlreadyExists;
+                else
+                    return InsertResult.OtherFailure;
+            }
+        }
+
+        public bool ValidateUpload(int uploadID, int uploadedCount)
+        {
+            List<ParmStruct> parms = new List<ParmStruct>()
+            {
+                new ParmStruct("@UploadID", SqlDbType.Int, 0, uploadID, ParameterDirection.Input)
+            };
+
+            int expectedUpload = Convert.ToInt32(db.GetValue("spValidateUpload", parms));
+
+            return (expectedUpload == uploadedCount);
+        }
+
+        public void MarkUploadComplete(int uploadID)
+        {
+            List<ParmStruct> parms = new List<ParmStruct>()
+            {
+                new ParmStruct("@UploadID", SqlDbType.Int, 0, uploadID, ParameterDirection.Input)
+            };
+
+            db.SendData("spMarkUploadComplete", parms);
+        }
+
+        public void MarkUploadIncomplete(int uploadID)
+        {
+            List<ParmStruct> parms = new List<ParmStruct>()
+            {
+                new ParmStruct("@UploadID", SqlDbType.Int, 0, uploadID, ParameterDirection.Input)
+            };
+
+            db.SendData("spMarkUploadIncomplete", parms);
+        }
+        #endregion
+
+        #region Populates
         private static Pallet PopulatePalletObj(DataRow row)
         {
             return new Pallet
@@ -136,6 +283,15 @@ namespace Repository
                 RecordDateTime = Convert.ToDateTime(row["RecordDateTime"]),
                 InsertDateTime = Convert.ToDateTime(row["InsertDateTime"]),
                 DeviceID = Convert.ToInt32(row["DeviceID"])
+            };
+        }
+
+        private static Client PopulateClientObj(DataRow row)
+        {
+            return new Client
+            {
+                ClientID = Convert.ToInt32(row["ClientID"]),
+                ClientName = row["ClientName"].ToString()
             };
         }
 
@@ -172,5 +328,6 @@ namespace Repository
                 UnitID = Convert.ToInt32(row["UnitID"])
             };
         }
+        #endregion
     }
 }

@@ -14,11 +14,19 @@ namespace WebFrontEnd.Controllers
     {
         private readonly DataService service = new DataService();
 
+        #region Gets
         [Route("getRecipes")]
         [HttpGet]
         public IHttpActionResult GetRecipes()
         {
             return Ok(service.GetRecipes());
+        }
+
+        [Route("getClients")]
+        [HttpGet]
+        public IHttpActionResult GetClients()
+        {
+            return Ok(service.GetClients());
         }
 
         [Route("getRecipeIngredients")]
@@ -41,6 +49,23 @@ namespace WebFrontEnd.Controllers
         {
             return Ok(service.GetPalletLocations());
         }
+        #endregion
+
+        #region Posts
+        [Route("initializeUpload")]
+        [HttpPost]
+        public IHttpActionResult InitializeUpload([FromBody] UploadInitRequest request)
+        {
+            try
+            {
+                int uploadId = service.InitializeUpload(request.RecordCount, request.DeviceId);
+                return Ok(uploadId);
+            }
+            catch (Exception ex)
+            {
+                return InternalServerError(ex);
+            }
+        }
 
         [Route("insertConsumption")]
         [HttpPost]
@@ -48,9 +73,18 @@ namespace WebFrontEnd.Controllers
         {
             try
             {
-                service.InsertConsumption(info);
-
-                return Ok();
+                var result = service.InsertConsumption(info);
+                switch (result)
+                {
+                    case InsertResult.Success:
+                        return Ok();
+                    case InsertResult.AlreadyExists:
+                        return Conflict();
+                    case InsertResult.OtherFailure:
+                        return BadRequest();
+                    default:
+                        return BadRequest();
+                }
             }
             catch (Exception ex)
             {
@@ -64,9 +98,18 @@ namespace WebFrontEnd.Controllers
         {
             try
             {
-                service.InsertPalletLocation(info);
-
-                return Ok();
+                var result = service.InsertPalletLocation(info);
+                switch (result)
+                {
+                    case InsertResult.Success:
+                        return Ok();
+                    case InsertResult.AlreadyExists:
+                        return Conflict();
+                    case InsertResult.OtherFailure:
+                        return BadRequest();
+                    default:
+                        return BadRequest();
+                }
             }
             catch (Exception ex)
             {
@@ -80,8 +123,100 @@ namespace WebFrontEnd.Controllers
         {
             try
             {
-                service.InsertBatchTracking(info);
+                var result = service.InsertBatchTracking(info);
+                switch (result)
+                {
+                    case InsertResult.Success:
+                        return Ok();
+                    case InsertResult.AlreadyExists:
+                        return Conflict();
+                    case InsertResult.OtherFailure:
+                        return BadRequest();
+                    default:
+                        return BadRequest();
+                }
+            }
+            catch (Exception ex)
+            {
+                return InternalServerError(ex);
+            }
+        }
 
+        [Route("insertOrderHeader")]
+        [HttpPost]
+        public IHttpActionResult InsertOrderHeader([FromBody] OrderHeader info)
+        {
+            try
+            {
+                var result = service.InsertOrderHeader(info);
+                switch (result)
+                {
+                    case InsertResult.Success:
+                        return Ok();
+                    case InsertResult.AlreadyExists:
+                        return Conflict();
+                    case InsertResult.OtherFailure:
+                        return BadRequest();
+                    default:
+                        return BadRequest();
+                }
+            }
+            catch (Exception ex)
+            {
+                return InternalServerError(ex);
+            }
+        }
+
+        [Route("insertOrderItem")]
+        [HttpPost]
+        public IHttpActionResult InsertOrderItem([FromBody] OrderItem info)
+        {
+            try
+            {
+                var result = service.InsertOrderItem(info);
+                switch (result)
+                {
+                    case InsertResult.Success:
+                        return Ok();
+                    case InsertResult.AlreadyExists:
+                        return Conflict();
+                    case InsertResult.OtherFailure:
+                        return BadRequest();
+                    default:
+                        return BadRequest();
+                }
+            }
+            catch (Exception ex)
+            {
+                return InternalServerError(ex);
+            }
+        }
+
+        [Route("validateUpload")]
+        [HttpPost]
+        public IHttpActionResult ValidateUpload(int uploadId, int uploadedCount)
+        {
+            try
+            {
+                bool isValid = service.ValidateUpload(uploadId, uploadedCount);
+                if (isValid)
+                    return Ok();
+                else
+                    return BadRequest();
+            }
+            catch (Exception ex)
+            {
+                return InternalServerError(ex);
+            }
+        }
+
+        [Route("markUploadIncomplete")]
+        [HttpPost]
+        public IHttpActionResult MarkUploadIncomplete(int uploadId)
+        {
+            try
+            {
+                service.MarkUploadIncomplete(uploadId);
                 return Ok();
             }
             catch (Exception ex)
@@ -89,5 +224,21 @@ namespace WebFrontEnd.Controllers
                 return InternalServerError(ex);
             }
         }
+
+        [Route("markUploadComplete")]
+        [HttpPost]
+        public IHttpActionResult MarkUploadComplete(int uploadId)
+        {
+            try
+            {
+                service.MarkUploadComplete(uploadId);
+                return Ok();
+            }
+            catch (Exception ex)
+            {
+                return InternalServerError(ex);
+            }
+        }
+        #endregion
     }
 }
