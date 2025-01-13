@@ -71,4 +71,31 @@ namespace Model
         [Display(Name = "Delete Reason")]
         public string DeleteReason { get; set; }
     }
+
+    public class Inventory
+    {
+        [Display(Name = "Pallet Location ID")]
+        public int PalletLocationID { get; set; }
+
+        [Display(Name = "Pallet Number")]
+        public string PalletNumber { get; set; }
+
+        [Display(Name = "Product Name")]
+        public string ProductName { get; set; }
+
+        [Display(Name = "Location ID")]
+        public int LocationID { get; set; }
+
+        [Display(Name = "Location")]
+        public string LocationName { get; set; }
+
+        [Display(Name = "Scan Date / Time")]
+        public string ScanDateTime { get; set; }
+
+        [Display(Name = "Delete Flag")]
+        public bool DeleteFlag { get; set; }
+
+        [Display(Name = "Delete Reason")]
+        public string DeleteReason { get; set; }
+    }
 }

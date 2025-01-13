@@ -14,6 +14,7 @@ namespace WebFrontEnd.Controllers
     {
         private readonly SetupService service = new SetupService();
         private readonly LookupsService lookups = new LookupsService();
+        private readonly RecipeService recipeService = new RecipeService();
 
         public ActionResult Index()
         {
@@ -361,13 +362,14 @@ namespace WebFrontEnd.Controllers
             else
             {
                 ViewBag.MeasurementType = lookups.GetMeasurementTypes();
+                ViewBag.Units = recipeService.GetUnitTypes();
                 ViewBag.ProdCategory = lookups.GetProductCategorys();
                 return View(new Product());
             }
         }
 
         [HttpPost]
-        public ActionResult CreateProduct(Product info, int prodCategory, int measurementType)
+        public ActionResult CreateProduct(Product info, int prodCategory, int measurementType, int unitID)
         {
             if (Session["Username"] == null)
             {
@@ -376,7 +378,10 @@ namespace WebFrontEnd.Controllers
             else
             {
                 ViewBag.Product = lookups.GetProducts();
+                ViewBag.Units = recipeService.GetUnitTypes();
+                ViewBag.ProdCategory = lookups.GetProductCategorys();
 
+                info.UnitID = unitID;
                 info.MeasurementType = measurementType;
                 info.ProductCategory = prodCategory;
 
@@ -424,6 +429,7 @@ namespace WebFrontEnd.Controllers
             else
             {
                 ViewBag.MeasurementType = lookups.GetMeasurementTypes();
+                ViewBag.Units = recipeService.GetUnitTypes();
                 ViewBag.ProdCategory = lookups.GetProductCategorys();
                 return View(service.GetProduct(ProductID));
             }
@@ -439,6 +445,8 @@ namespace WebFrontEnd.Controllers
             else
             {
                 ViewBag.Product = lookups.GetProducts();
+                ViewBag.Units = recipeService.GetUnitTypes();
+                ViewBag.ProdCategory = lookups.GetProductCategorys();
 
                 if (string.IsNullOrEmpty(info.ProductName) || string.IsNullOrWhiteSpace(info.ProductName) || info.ProductName.Length > 50)
                 {

@@ -26,6 +26,15 @@ namespace Model
         [Display(Name = "Measurement Type")]
         public int MeasurementType { get; set; }
 
+        [Display(Name = "Unit")]
+        public int UnitID { get; set; }
+
+        [Display(Name = "Unit")]
+        public string Unit { get; set; }
+
+        [Display(Name = "Unit Quantity")]
+        public decimal UnitQty { get; set; }
+
         [Display(Name = "Mesur. type Name")]
         public string TypeName { get; set; }
 

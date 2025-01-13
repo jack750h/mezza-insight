@@ -126,6 +126,8 @@ namespace WebFrontEnd.Controllers
                 var result = service.InsertBatchTracking(info);
                 switch (result)
                 {
+
+
                     case InsertResult.Success:
                         return Ok();
                     case InsertResult.AlreadyExists:

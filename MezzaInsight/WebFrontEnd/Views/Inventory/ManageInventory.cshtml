@@ -1,4 +1,4 @@
-﻿@model IEnumerable<Model.PalletLocation>
+﻿@model IEnumerable<Model.Inventory>
 
 @{
     ViewBag.Title = "ManageInventory";
@@ -15,6 +15,9 @@
                 @Html.DisplayNameFor(model => model.PalletNumber)
             </th>
             <th>
+                @Html.DisplayNameFor(model => model.ProductName)
+            </th>
+            <th>
                 @Html.DisplayNameFor(model => model.LocationName)
             </th>
             <th>
@@ -26,6 +29,9 @@
             <tr>
                 <td>
                     @Html.DisplayFor(modelItem => item.PalletNumber)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.ProductName)
                 </td>
                 <td>
                     @Html.DisplayFor(modelItem => item.LocationName)
@@ -46,6 +52,9 @@
                 @Html.DisplayNameFor(model => model.PalletNumber)
             </th>
             <th>
+                @Html.DisplayNameFor(model => model.ProductName)
+            </th>
+            <th>
                 @Html.DisplayNameFor(model => model.ScanDateTime)
             </th>
             <th>
@@ -57,6 +66,9 @@
             <tr class="table-danger">
                 <td>
                     @Html.DisplayFor(modelItem => item.PalletNumber)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.ProductName)
                 </td>
                 <td>
                     @Html.DisplayFor(modelItem => item.ScanDateTime)

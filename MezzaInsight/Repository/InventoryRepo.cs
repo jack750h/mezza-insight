@@ -30,15 +30,15 @@ namespace Repository
             return Convert.ToString(db.GetValue("spGetInventoryLocationName", parms));
         }
 
-        public List<PalletLocation> GetInventory()
+        public List<Inventory> GetInventory()
         {
-            List<PalletLocation> info = new List<PalletLocation>();
+            List<Inventory> info = new List<Inventory>();
 
             DataTable dt = db.GetData("spGetInventory");
 
             foreach (DataRow row in dt.Rows)
             {
-                info.Add(PopulatePalletLocationObj(row));
+                info.Add(PopulateInventoryObj(row));
             }
 
             return info;
@@ -121,12 +121,13 @@ namespace Repository
             };
         }
 
-        private static PalletLocation PopulatePalletLocationObj(DataRow row)
+        private static Inventory PopulateInventoryObj(DataRow row)
         {
-            return new PalletLocation
+            return new Inventory
             {
                 PalletLocationID = Convert.ToInt32(row["PalletLocationID"]),
                 PalletNumber = row["PalletNumber"].ToString(),
+                ProductName = row["ProductName"].ToString(),
                 LocationID = Convert.ToInt32(row["LocationID"]),
                 LocationName = Convert.ToInt32(row["LocationID"]).ToString() + " - " + row["LocationDescription"].ToString(),
                 ScanDateTime = row["ScanDateTime"].ToString(),

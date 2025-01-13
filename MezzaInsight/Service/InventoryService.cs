@@ -24,7 +24,7 @@ namespace Service
             return repo.GetInventoryLocationName(locationID);
         }
 
-        public List<PalletLocation> GetInventory()
+        public List<Inventory> GetInventory()
         {
             return repo.GetInventory();
         }
