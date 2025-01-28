@@ -575,5 +575,50 @@ namespace WebFrontEnd.Controllers
         }
 
         #endregion
+
+        #region Grouping
+
+        public ActionResult ListGrouping()
+        {
+            if (Session["Username"] == null)
+                return RedirectToAction("NoPermission", "Login");
+            ViewBag.Groups = service.GetGroups();
+            return View();
+        }
+
+        [HttpPost]
+        public ActionResult ListGrouping(int groupID, string groupName)
+        {
+            if (Session["Username"] == null)
+                return RedirectToAction("NoPermission", "Login");
+
+            if (groupID == 0)
+            {
+                ViewBag.Groups = service.GetGroups();
+                return View();
+            }
+            return RedirectToAction("ListGroupingInfo", new { groupID, groupName});
+        }
+
+        public ActionResult ListGroupingInfo(int groupID, string groupName)
+        {
+            if (Session["Username"] == null)
+                return RedirectToAction("NoPermission", "Login");
+            ViewBag.GroupID = groupID;
+            ViewBag.GroupName = groupName;
+            return View(service.GetGrouping(groupID));
+        }
+
+
+        public ActionResult Edit(int groupID, string groupName, int productID, int value)
+        {
+            if (Session["Username"] == null)
+                return RedirectToAction("NoPermission", "Login");
+
+            service.EditGrouping(groupID, productID, value);
+
+            return RedirectToAction("ListGroupingInfo", new { groupID, groupName });
+        }
+        #endregion
     }
 }

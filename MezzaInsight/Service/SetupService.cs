@@ -107,5 +107,24 @@ namespace Service
         }
         #endregion
 
+        #region Grouping
+
+        public List<Groups> GetGroups()
+        {
+            return repo.GetGroups();
+        }
+
+        public List<Grouping> GetGrouping(int groupID)
+        {
+            return repo.GetGrouping(groupID);
+        }
+
+        public bool EditGrouping(int groupID, int productID, int value)
+        { 
+        return repo.EditGrouping(groupID, productID, value);    
+        }
+
+
+        #endregion
     }
 }

@@ -307,6 +307,76 @@ namespace Repository
         }
         #endregion
 
+        #region Grouping
+        public List<Groups> GetGroups()
+        {
+            List<Groups> info = new List<Groups>();
+
+            info.Add(new Groups { GroupID = 0, GroupName = "Please select a group" });
+            DataTable dt = db.GetData("spGetGroups");
+
+            foreach (DataRow row in dt.Rows)
+            {
+                info.Add(PopulateGroupObj(row));
+            }
+
+            return info;
+        }
+
+        private static Groups PopulateGroupObj(DataRow row)
+        {
+            return new Groups
+            {
+                GroupID = Convert.ToInt32(row["GroupID"]),
+                GroupName = row["GroupName"].ToString()
+
+            };
+        }
+
+        public List<Grouping> GetGrouping(int groupID)
+        {
+            List<Grouping> info = new List<Grouping>();
+
+            List<ParmStruct> parms = new List<ParmStruct>
+            {
+                new ParmStruct("@GroupID", SqlDbType.Int, 0, groupID, ParameterDirection.Input)
+            };
+
+            DataTable dt = db.GetData("spGetGrouping", parms);
+
+            foreach (DataRow row in dt.Rows)
+            {
+                info.Add(PopulateGroupingObj(row));
+            }
+
+            return info;
+        }
+
+        public bool EditGrouping(int groupID, int productID, int value)
+        {
+            List<ParmStruct> parms = new List<ParmStruct>
+            {
+                new ParmStruct("@GroupID", SqlDbType.Int, 0, groupID, ParameterDirection.Input),
+                new ParmStruct("@ProductID", SqlDbType.Int, 0, productID, ParameterDirection.Input),
+                new ParmStruct("@Value", SqlDbType.Int, 0, value, ParameterDirection.Input)
+            };
+
+            return db.SendData("spEditGrouping", parms) > 0;
+
+        }
+
+        private static Grouping PopulateGroupingObj(DataRow row)
+        {
+            return new Grouping
+            {
+                GroupID = Convert.ToInt32(row["GroupID"]),
+                GroupName = row["GroupName"].ToString(),
+                ProdID = Convert.ToInt32(row["ProdID"]),
+                ProdName= row["ProdName"].ToString(),
+                InGroup = Convert.ToInt32(row["InGroup"])
+            };
+        }
+        #endregion
 
     }
 }
