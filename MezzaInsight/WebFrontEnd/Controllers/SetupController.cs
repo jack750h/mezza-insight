@@ -345,6 +345,16 @@ namespace WebFrontEnd.Controllers
             return View();
         }
 
+        public ActionResult ProductLoadToScales()
+        {
+            if (Session["Username"] == null)
+                return RedirectToAction("NoPermission", "Login");
+
+            service.LoadProdToScales();
+
+            return View();
+        }
+
         public ActionResult ListProduct()
         {
             if (Session["Username"] == null)

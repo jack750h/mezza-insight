@@ -203,6 +203,13 @@ namespace Repository
             return db.SendData("spCreateProduct", parms) > 0;
         }
 
+        public bool LoadProdToScales()
+        {
+
+            return db.SendData("adv_LoadProductsToAllDevice") > 0;
+        }
+        
+
         public bool EditProduct(Product info)
         {
             List<ParmStruct> parms = new List<ParmStruct>

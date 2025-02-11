@@ -43,13 +43,13 @@ namespace Model
         [Display(Name = "BBD (Number of Days)")]
         public int BBD { get; set; }
 
-        [Display(Name = "Tare (lbs)")]
+        [Display(Name = "Tare (kg)")]
         public decimal Tare { get; set; }
 
-        [Display(Name = "Minimum Weight (lbs)")]
+        [Display(Name = "Minimum Weight (kg)")]
         public decimal ProdMinWgt { get; set; }
 
-        [Display(Name = "Maximum Weight (lbs)")]
+        [Display(Name = "Maximum Weight (kg)")]
         public decimal ProdMaxWgt { get; set; }
     }
 }

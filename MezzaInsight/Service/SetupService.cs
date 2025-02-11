@@ -69,6 +69,11 @@ namespace Service
             return repo.GetProducts();
         }
 
+        public bool LoadProdToScales()
+        {
+            return repo.LoadProdToScales();
+        }
+
         public Product GetProduct(int ProductID)
         {
             return repo.GetProduct(ProductID);
