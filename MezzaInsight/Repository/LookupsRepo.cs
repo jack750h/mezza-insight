@@ -187,6 +187,20 @@ namespace Repository
             return info;
         }
 
+        public List<Device> GetScaleDevices()
+        {
+            List<Device> info = new List<Device>();
+
+            DataTable dt = db.GetData("spGetScaleDevices");
+
+            foreach (DataRow row in dt.Rows)
+            {
+                info.Add(PopulateDevicesObj(row));
+            }
+
+            return info;
+        }
+
         private ProductCategory PopulateProductCategoryObj(DataRow row)
         {
             return new ProductCategory
@@ -196,6 +210,14 @@ namespace Repository
             };
         }
 
+        private Device PopulateDevicesObj(DataRow row)
+        {
+            return new Device
+            {
+                DeviceID = Convert.ToInt32(row["De"]),
+                DeviceName = row["ProductCategory"].ToString()
+            };
+        }
         #endregion
     }
 }

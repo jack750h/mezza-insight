@@ -3,6 +3,7 @@ using Model;
 using Service;
 using System;
 using System.Collections.Generic;
+using System.Drawing.Printing;
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
@@ -344,15 +345,20 @@ namespace WebFrontEnd.Controllers
 
             return View();
         }
-
+                            
         public ActionResult ProductLoadToScales()
         {
             if (Session["Username"] == null)
                 return RedirectToAction("NoPermission", "Login");
 
-            service.LoadProdToScales();
+            //service.LoadProdToScales();
 
-            return View();
+            //return View("ListProduct", service.GetProducts());
+
+            List<Device> device = lookups.GetScaleDevices();
+            List<ProdScaleAssingment> prodScaleAsg = lookups.GetProdScaleAsc();
+
+            return View(Tuple.Create(device, ));
         }
 
         public ActionResult ListProduct()

@@ -51,5 +51,10 @@ namespace Service
         {
             return repo.GetProductCategorys();
         }
+
+        public List<Device> GetScaleDevices()
+        {
+            return repo.GetScaleDevices();
+        }
     }
 }

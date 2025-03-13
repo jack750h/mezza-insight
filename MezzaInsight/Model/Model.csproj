@@ -53,6 +53,7 @@
     <Compile Include="Entities\InventoryLocation.cs" />
     <Compile Include="Entities\Order.cs" />
     <Compile Include="Entities\Pallet.cs" />
+    <Compile Include="Entities\ProdScaleAssignment.cs" />
     <Compile Include="Entities\Production.cs" />
     <Compile Include="Entities\ProductCategory.cs" />
     <Compile Include="Entities\MeasurementType.cs" />
