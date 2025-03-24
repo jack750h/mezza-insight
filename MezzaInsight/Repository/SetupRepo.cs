@@ -197,7 +197,9 @@ namespace Repository
                 new ParmStruct("@BBD", SqlDbType.Int, 0, Convert.ToInt32(info.BBD), ParameterDirection.Input),
                 new ParmStruct("@Tare", SqlDbType.Decimal, 0, Convert.ToDecimal(info.Tare), ParameterDirection.Input),
                 new ParmStruct("@ProdMinWgt", SqlDbType.Decimal, 0, Convert.ToDecimal(info.ProdMinWgt), ParameterDirection.Input),
-                new ParmStruct("@ProdMaxWgt", SqlDbType.Decimal, 0, Convert.ToDecimal(info.ProdMaxWgt), ParameterDirection.Input)
+                new ParmStruct("@ProdMaxWgt", SqlDbType.Decimal, 0, Convert.ToDecimal(info.ProdMaxWgt), ParameterDirection.Input),
+                new ParmStruct("GroupType", SqlDbType.VarChar, 10, info.GroupType, ParameterDirection.Input),
+                new ParmStruct("Allergen", SqlDbType.VarChar, 75, info.Allergen, ParameterDirection.Input)
             };
 
             return db.SendData("spCreateProduct", parms) > 0;
@@ -225,7 +227,9 @@ namespace Repository
                 new ParmStruct("@BBD", SqlDbType.Int, 0, Convert.ToInt32(info.BBD), ParameterDirection.Input),
                 new ParmStruct("@Tare", SqlDbType.Decimal, 0, Convert.ToDecimal(info.Tare), ParameterDirection.Input),
                 new ParmStruct("@ProdMinWgt", SqlDbType.Decimal, 0, Convert.ToDecimal(info.ProdMinWgt), ParameterDirection.Input),
-                new ParmStruct("@ProdMaxWgt", SqlDbType.Decimal, 0, Convert.ToDecimal(info.ProdMaxWgt), ParameterDirection.Input)
+                new ParmStruct("@ProdMaxWgt", SqlDbType.Decimal, 0, Convert.ToDecimal(info.ProdMaxWgt), ParameterDirection.Input),
+                new ParmStruct("GroupType", SqlDbType.VarChar, 10, info.GroupType, ParameterDirection.Input),
+                new ParmStruct("Allergen", SqlDbType.VarChar, 75, info.Allergen, ParameterDirection.Input)
             };
 
             return db.SendData("spEditProduct", parms) > 0;
@@ -249,7 +253,9 @@ namespace Repository
                 BBD = Convert.ToInt32(row["BBD"]),
                 Tare = Convert.ToDecimal(row["Tare"]),
                 ProdMinWgt = Convert.ToDecimal(row["ProdMinWgt"]),
-                ProdMaxWgt = Convert.ToDecimal(row["ProdMaxWgt"])
+                ProdMaxWgt = Convert.ToDecimal(row["ProdMaxWgt"]),
+                GroupType = row["GroupType"].ToString(),
+                Allergen = row["Allergen"].ToString(),
             };
         }
         #endregion

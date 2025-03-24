@@ -351,14 +351,14 @@ namespace WebFrontEnd.Controllers
             if (Session["Username"] == null)
                 return RedirectToAction("NoPermission", "Login");
 
-            //service.LoadProdToScales();
+            service.LoadProdToScales();
 
-            //return View("ListProduct", service.GetProducts());
+            return View("ListProduct", service.GetProducts());
 
-            List<Device> device = lookups.GetScaleDevices();
-            List<ProdScaleAssingment> prodScaleAsg = lookups.GetProdScaleAsc();
+            //List<Device> device = lookups.GetScaleDevices();
+            //List<ProdScaleAssingment> prodScaleAsg = lookups.GetProdScaleAsc();
 
-            return View(Tuple.Create(device, ));
+            //return View(Tuple.Create(device, ));
         }
 
         public ActionResult ListProduct()
@@ -396,6 +396,7 @@ namespace WebFrontEnd.Controllers
                 ViewBag.Product = lookups.GetProducts();
                 ViewBag.Units = recipeService.GetUnitTypes();
                 ViewBag.ProdCategory = lookups.GetProductCategorys();
+                ViewBag.MeasurementType = lookups.GetMeasurementTypes();
 
                 info.UnitID = unitID;
                 info.MeasurementType = measurementType;
@@ -404,6 +405,16 @@ namespace WebFrontEnd.Controllers
                 if (string.IsNullOrEmpty(info.ProductName) || string.IsNullOrWhiteSpace(info.ProductName) || info.ProductName.Length > 50)
                 {
                     ViewBag.Msg = "Product Name is required.";
+                    return View(info);
+                }
+                if (string.IsNullOrEmpty(info.GroupType) || string.IsNullOrWhiteSpace(info.GroupType) || info.GroupType.Length > 50)
+                {
+                    ViewBag.Msg = "Group Type is required.";
+                    return View(info);
+                }
+                if (string.IsNullOrEmpty(info.Allergen) || string.IsNullOrWhiteSpace(info.Allergen) || info.Allergen.Length > 50)
+                {
+                    ViewBag.Msg = "Allergen is required. enter a space or N/A if none";
                     return View(info);
                 }
                 if (string.IsNullOrEmpty(info.ProductCategory.ToString()))
@@ -425,6 +436,18 @@ namespace WebFrontEnd.Controllers
                 if (string.IsNullOrEmpty(info.Tare.ToString()))
                 {
                     info.Tare = 0;
+                }
+                if (string.IsNullOrEmpty(info.GroupType) || string.IsNullOrWhiteSpace(info.GroupType) || info.GroupType.Length > 50)
+                {
+                    info.GroupType = " ";
+                    ViewBag.Msg = "Group Type is required.";
+                    return View(info);
+                }
+                if (string.IsNullOrEmpty(info.Allergen) || info.Allergen.Length > 50)
+                {
+                    info.Allergen = " ";
+                    ViewBag.Msg = "Allergen is required. enter a space or N/A if none";
+                    return View(info);
                 }
                 if (!service.CreateProduct(info))
                 {
@@ -463,6 +486,7 @@ namespace WebFrontEnd.Controllers
                 ViewBag.Product = lookups.GetProducts();
                 ViewBag.Units = recipeService.GetUnitTypes();
                 ViewBag.ProdCategory = lookups.GetProductCategorys();
+                ViewBag.MeasurementType = lookups.GetMeasurementTypes();
 
                 if (string.IsNullOrEmpty(info.ProductName) || string.IsNullOrWhiteSpace(info.ProductName) || info.ProductName.Length > 50)
                 {
@@ -488,6 +512,18 @@ namespace WebFrontEnd.Controllers
                 if (string.IsNullOrEmpty(info.Tare.ToString()))
                 {
                     info.Tare = 0;
+                }
+                if (string.IsNullOrEmpty(info.GroupType) || string.IsNullOrWhiteSpace(info.GroupType) || info.GroupType.Length > 50)
+                {
+                    info.GroupType = " ";
+                    ViewBag.Msg = "Group Type is required.";
+                    return View(info);
+                }
+                if (string.IsNullOrEmpty(info.Allergen) || info.Allergen.Length > 50)
+                {
+                    info.Allergen = " ";
+                    ViewBag.Msg = "Allergen is required. enter a space or N/A if none";
+                    return View(info);
                 }
                 if (!service.EditProduct(info))
                 {

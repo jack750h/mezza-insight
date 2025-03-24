@@ -50,6 +50,14 @@
                     @Html.DisplayNameFor(model => model.Tare)
                     <span class="sort-icon"></span>
                 </th>
+                <th class="sortable" data-sort="number">
+                    @Html.DisplayNameFor(model => model.GroupType)
+                    <span class="sort-icon"></span>
+                </th>
+                <th class="sortable" data-sort="number">
+                    @Html.DisplayNameFor(model => model.Allergen)
+                    <span class="sort-icon"></span>
+                </th>
                 <th class="sortable" data-sort="boolean">
                     @Html.DisplayNameFor(model => model.Enabled)
                     <span class="sort-icon"></span>
@@ -68,6 +76,8 @@
                     <td>@Html.DisplayFor(modelItem => item.TypeName)</td>
                     <td>@Html.DisplayFor(modelItem => item.BBD)</td>
                     <td>@Html.DisplayFor(modelItem => item.Tare)</td>
+                    <td>@Html.DisplayFor(modelItem => item.GroupType)</td>
+                    <td>@Html.DisplayFor(modelItem => item.Allergen)</td>
                     <td>@Html.DisplayFor(modelItem => item.Enabled)</td>
                     <td>
                         @Html.ActionLink("Edit", "EditProduct", new { ProductID = item.ProductID }, new { @class = "btn btn-warning" })
