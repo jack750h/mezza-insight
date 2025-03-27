@@ -118,7 +118,7 @@ namespace Repository
 
             foreach (DataRow row in dt.Rows)
             {
-                info.Add(PopulateProductObj(row));
+                info.Add(PopulateFinishedProductObj(row));
             }
 
             return info;
@@ -144,6 +144,22 @@ namespace Repository
             };
         }
 
+        private Product PopulateFinishedProductObj(DataRow row)
+        {
+            return new Product
+            {
+                ProductID = Convert.ToInt32(row["ProductID"]),
+                ProductCategory = Convert.ToInt32(row["ProductCategory"]),
+                CategoryName = row["CategoryName"].ToString(),
+                ProductCode = row["ProductCode"].ToString(),
+                ProductName = row["ProductName"].ToString(),
+                MeasurementType = Convert.ToInt32(row["MeasurementType"]),
+                TypeName = row["TypeName"].ToString(),
+                Enabled = Convert.ToBoolean(row["Enabled"]),
+                BBD = Convert.ToInt32(row["BBD"]),
+                Tare = Convert.ToDecimal(row["Tare"])
+            };
+        }
         #endregion
 
         #region MeasurementType
